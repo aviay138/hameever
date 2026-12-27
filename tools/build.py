@@ -23,6 +23,7 @@ PAINT = {
  '18': dict(he='נבואה מהאלף השמיני', en='A Prophecy from the Eighth Millennium', sizes=[('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 4000)]),
  '08': dict(he='בית המקדש', en='The Holy Temple', sizes=[('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 3000)]),
  '26': dict(he='10 ספירות', en='The Ten Sefirot', sizes=[('רוחב 50 ס״מ, גובה 70 ס״מ', '50 cm wide, 70 cm high', None)]),
+ '13': dict(he='היכל רבנו נחמן מברסלב', en='The Hall of Rabbeinu Nachman of Breslov', sizes=[('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 3000)]),
 }
 MEDIUM = {'he': 'אקריליק על קנבס', 'en': 'Acrylic on canvas'}   # shown under every painting
 NOT_PAINTING = {'01'}   # a collage of photos, not a painting
