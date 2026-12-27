@@ -19,6 +19,7 @@ PAINT = {
  '16': dict(he='מפעל הצינורות', en='The Pipe Factory', sizes=[('רוחב 1.5 מטר, גובה 1 מטר', '1.5 m wide, 1 m high', 4000)]),
  '06': dict(he='תפילין ביומכני', en='Biomechanical Tefillin', sizes=[('רוחב 80 ס״מ, גובה 80 ס״מ', '80 cm wide, 80 cm high', 3000)]),
  '17': dict(he='4 עולמות אבי״ע', en='The Four Worlds (ABiYA)', sizes=[('רוחב 1.20 מטר, גובה 80 ס״מ', '1.20 m wide, 80 cm high', 4000)]),
+ '02': dict(he='מפעל הצינורות', en='The Pipe Factory', sizes=[('רוחב 2 מטר, גובה 1.20 מטר', '2 m wide, 1.20 m high', 5000)]),
 }
 MEDIUM = {'he': 'אקריליק על קנבס', 'en': 'Acrylic on canvas'}   # shown under every painting
 NOT_PAINTING = {'01'}   # a collage of photos, not a painting
