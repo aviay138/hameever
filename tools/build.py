@@ -13,6 +13,7 @@ PAINT = {
  '12': dict(he='חכמי בגדד', en='The Sages of Baghdad', sizes=[('פסיכדלי', 'Psychedelic', None), ('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 4000)]),
  '30': dict(he='טיש חסידי', en='Hasidic Tish', sizes=[('רוחב 1 מטר, גובה 70 ס״מ', '1 m wide, 70 cm high', 3000)]),
  '09': dict(he='הגבהת התורה', en='Raising the Torah', sizes=[('רוחב 80 ס״מ, גובה 60 ס״מ', '80 cm wide, 60 cm high', 3000)]),
+ '20': dict(he='קריעת ים סוף', en='The Splitting of the Sea', sizes=[('רוחב 2 מטר, גובה 1.20 מטר', '2 m wide, 1.20 m high', 5000)]),
 }
 BOOKS = [
     dict(id='tzinorot', price=200, img=('book-esther.webp', 815, 1490),
