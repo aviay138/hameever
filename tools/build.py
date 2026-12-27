@@ -6,7 +6,7 @@ SITE = 'https://hameever.avihaydigital.com/'
 IG = 'https://www.instagram.com/avrahamguy.art/'
 ORDER = 'https://ig.me/m/avrahamguy.art'   # where the order buttons lead
 LAYOUT = 'shelf'
-ART = [["12", 1113, 773], ["30", 1330, 780], ["09", 1157, 773], ["20", 842, 511], ["10", 1143, 772], ["28", 1199, 869], ["16", 1160, 773], ["06", 551, 517], ["17", 1169, 773], ["02", 1170, 585], ["18", 1153, 773], ["08", 1060, 773], ["26", 792, 991], ["13", 1118, 773], ["25", 607, 991], ["19", 786, 773], ["15", 772, 773], ["27", 693, 991], ["07", 1058, 774], ["14", 548, 771], ["21", 522, 773], ["11", 1170, 524], ["05", 677, 991], ["03", 392, 438], ["04", 424, 490]]
+ART = [["12", 1113, 773], ["30", 1330, 780], ["09", 1157, 773], ["20", 842, 511], ["10", 1143, 772], ["28", 1199, 869], ["16", 1160, 773], ["06", 551, 517], ["17", 1169, 773], ["02", 1170, 585], ["18", 1153, 773], ["08", 1060, 773], ["26", 792, 991], ["13", 1118, 773], ["25", 607, 991], ["19", 786, 773], ["15", 772, 773], ["27", 693, 991], ["07", 1058, 774], ["14", 548, 771], ["21", 522, 773], ["64", 1400, 700], ["05", 677, 991], ["03", 392, 438], ["04", 424, 490], ["31", 1400, 917], ["32", 1400, 1027], ["33", 1400, 1027], ["34", 1400, 878], ["35", 1400, 964], ["36", 1400, 784], ["37", 1165, 1400], ["38", 1400, 1058], ["40", 814, 1400], ["41", 826, 1400], ["42", 1088, 1400], ["43", 1399, 1400], ["45", 977, 1400], ["46", 1400, 928], ["47", 1400, 930], ["48", 919, 1400], ["49", 1400, 968], ["50", 1400, 976], ["51", 1400, 890], ["52", 996, 1400], ["53", 937, 1400], ["54", 1400, 1395], ["55", 1049, 1400], ["56", 1400, 872], ["57", 1013, 1400], ["58", 428, 1400], ["59", 1012, 1400], ["60", 1399, 1400], ["61", 1400, 1385], ["62", 1400, 996], ["63", 1062, 1400]]
 # Painting details by photo number. sizes: (text, price in shekels or None). A painting without an entry shows only its number.
 # '12': dict(he='שם', en='Name', sizes=[('50×70 ס״מ', '50×70 cm', 1000)]),
 PAINT = {
@@ -31,12 +31,13 @@ PAINT = {
  '07': dict(he='אדם אור', en='Man of Light', sizes=[('רוחב 1.5 מטר, גובה 90 ס״מ', '1.5 m wide, 90 cm high', 4000)]),
  '14': dict(he='אדם אור מתפלל', en='Man of Light, Praying', sizes=[('רוחב 60 ס״מ, גובה 1 מטר', '60 cm wide, 1 m high', 3000)]),
  '21': dict(he='צינורות השפע', en='Pipes of Abundance', sizes=[('רוחב 50 ס״מ, גובה 80 ס״מ', '50 cm wide, 80 cm high', 3000)]),
- '11': dict(he='גזעים וברזלים', en='Trunks and Iron', sizes=[('רוחב 2 מטר, גובה 1 מטר', '2 m wide, 1 m high', 5000)]),
+ '64': dict(he='גזעים וברזלים', en='Trunks and Iron', sizes=[('רוחב 2 מטר, גובה 1 מטר', '2 m wide, 1 m high', 5000)]),
  '05': dict(he='דף תלמוד, מסכת ברכות, הדף הראשון', en='A Page of Talmud: Tractate Berakhot, the First Page', sizes=[('רוחב 70 ס״מ, גובה 1 מטר', '70 cm wide, 1 m high', 3000)]),
  '03': dict(he='אדם אור בקירוב', en='Man of Light, Close Up', sizes=[('רוחב 80 ס״מ, גובה 80 ס״מ', '80 cm wide, 80 cm high', 2000)]),
  '04': dict(he='חלל הצמצום', en='The Space of Tzimtzum', sizes=[('רוחב 50 ס״מ, גובה 50 ס״מ', '50 cm wide, 50 cm high', 1000)]),
 }
-MEDIUM = {'he': 'אקריליק על קנבס', 'en': 'Acrylic on canvas'}   # shown under every painting
+MEDIUM = {'he': 'אקריליק על קנבס', 'en': 'Acrylic on canvas'}   # shown under every painting except NO_MEDIUM
+NO_MEDIUM = {'37', '38', '49', '50', '52', '53', '56', '57', '62'}   # sand, straw, board or drawing: ask Avraham what to write
 BOOKS = [
     dict(id='tzinorot', price=200, img=('book-esther.webp', 815, 1490),
          more=[('book-esther-1.webp', 933, 1400, 'הפתיחה: ויהי בימי אחשורוש, מעל ארמון של צינורות', 'The opening page, above a palace of pipes'),
@@ -301,7 +302,7 @@ def zoom(f, w, h, alt, t, lazy=' loading="lazy"', cap=''):
     return f'<button type="button" class="z"{cap and f' data-cap="{html.escape(cap)}"'} aria-label="{t["zoom"]}: {alt}"><img src="img/{f}?v=2" width="{w}" height="{h}"{lazy} alt="{alt}"></button>'
 def painting(n, i, w, h, l, t, m):
     d = PAINT.get(n); alt = f'{m["work"]} {i}'
-    med = f'<span>{MEDIUM[l]}</span>'
+    med = '' if n in NO_MEDIUM else f'<span>{MEDIUM[l]}</span>'
     if not d: return zoom(f'art{n}.webp', w, h, alt, t, cap=med)
     rows = ''.join(f'<span>{he if l == "he" else en}' + (f': ₪{p:,}' if p else '') + '</span>' for he, en, p in d.get('sizes', []))
     return zoom(f'art{n}.webp', w, h, html.escape(d[l]) + (', אברהם גיא' if l == 'he' else ', Avraham Guy'), t, cap=f'<b>{html.escape(d[l])}</b>{med}{rows}')
