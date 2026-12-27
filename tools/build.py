@@ -29,6 +29,7 @@ PAINT = {
  '15': dict(he='סגולה נגד פגעים', en='A Charm Against Harm', sizes=[('רוחב 80 ס״מ, גובה 80 ס״מ', '80 cm wide, 80 cm high', 1500)]),
  '27': dict(he='תיבת בראשית', en='The Word Bereshit', sizes=[('רוחב 30 ס״מ, גובה 50 ס״מ', '30 cm wide, 50 cm high', 1000)]),
  '07': dict(he='אדם אור', en='Man of Light', sizes=[('רוחב 1.5 מטר, גובה 90 ס״מ', '1.5 m wide, 90 cm high', 4000)]),
+ '14': dict(he='אדם אור מתפלל', en='Man of Light, Praying', sizes=[('רוחב 60 ס״מ, גובה 1 מטר', '60 cm wide, 1 m high', 3000)]),
 }
 MEDIUM = {'he': 'אקריליק על קנבס', 'en': 'Acrylic on canvas'}   # shown under every painting
 NOT_PAINTING = {'01'}   # a collage of photos, not a painting
