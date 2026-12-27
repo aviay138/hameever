@@ -22,7 +22,7 @@ PAINT = {
  '02': dict(he='מפעל הצינורות', en='The Pipe Factory', sizes=[('רוחב 2 מטר, גובה 1.20 מטר', '2 m wide, 1.20 m high', 5000)]),
  '18': dict(he='נבואה מהאלף השמיני', en='A Prophecy from the Eighth Millennium', sizes=[('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 4000)]),
  '08': dict(he='בית המקדש', en='The Holy Temple', sizes=[('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 3000)]),
- '26': dict(he='10 ספירות', en='The Ten Sefirot', sizes=[('רוחב 50 ס״מ, גובה 70 ס״מ', '50 cm wide, 70 cm high', None)]),
+ '26': dict(he='10 ספירות', en='The Ten Sefirot', sizes=[('רוחב 50 ס״מ, גובה 70 ס״מ', '50 cm wide, 70 cm high', 1500)]),
  '13': dict(he='היכל רבנו נחמן מברסלב', en='The Hall of Rabbeinu Nachman of Breslov', sizes=[('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 3000)]),
  '25': dict(he='סוד המזוזה', en='The Secret of the Mezuzah', sizes=[('רוחב 30 ס״מ, גובה 50 ס״מ', '30 cm wide, 50 cm high', 1000)]),
  '19': dict(he='תפילה במפעל', en='Prayer in the Factory', sizes=[('רוחב 50 ס״מ, גובה 50 ס״מ', '50 cm wide, 50 cm high', 2000)]),
