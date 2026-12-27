@@ -31,6 +31,7 @@ PAINT = {
  '07': dict(he='אדם אור', en='Man of Light', sizes=[('רוחב 1.5 מטר, גובה 90 ס״מ', '1.5 m wide, 90 cm high', 4000)]),
  '14': dict(he='אדם אור מתפלל', en='Man of Light, Praying', sizes=[('רוחב 60 ס״מ, גובה 1 מטר', '60 cm wide, 1 m high', 3000)]),
  '21': dict(he='צינורות השפע', en='Pipes of Abundance', sizes=[('רוחב 50 ס״מ, גובה 80 ס״מ', '50 cm wide, 80 cm high', 3000)]),
+ '11': dict(he='גזעים וברזלים', en='Trunks and Iron', sizes=[('רוחב 2 מטר, גובה 1 מטר', '2 m wide, 1 m high', 5000)]),
 }
 MEDIUM = {'he': 'אקריליק על קנבס', 'en': 'Acrylic on canvas'}   # shown under every painting
 BOOKS = [
