@@ -24,6 +24,8 @@ PAINT = {
  '08': dict(he='בית המקדש', en='The Holy Temple', sizes=[('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 3000)]),
  '26': dict(he='10 ספירות', en='The Ten Sefirot', sizes=[('רוחב 50 ס״מ, גובה 70 ס״מ', '50 cm wide, 70 cm high', None)]),
  '13': dict(he='היכל רבנו נחמן מברסלב', en='The Hall of Rabbeinu Nachman of Breslov', sizes=[('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 3000)]),
+ '25': dict(he='סוד המזוזה', en='The Secret of the Mezuzah', sizes=[('רוחב 30 ס״מ, גובה 50 ס״מ', '30 cm wide, 50 cm high', 1000)]),
+ '19': dict(he='תפילה במפעל', en='Prayer in the Factory', sizes=[('רוחב 50 ס״מ, גובה 50 ס״מ', '50 cm wide, 50 cm high', 2000)]),
 }
 MEDIUM = {'he': 'אקריליק על קנבס', 'en': 'Acrylic on canvas'}   # shown under every painting
 NOT_PAINTING = {'01'}   # a collage of photos, not a painting
