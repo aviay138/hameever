@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hameever.avihaydigital.com/sitemap.xml

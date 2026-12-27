@@ -1,0 +1,28 @@
+<style>
+footer button{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;padding:0;cursor:pointer}
+footer .by{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:16px;padding-top:18px;border-top:2px solid var(--ink)}footer .by a+a{margin-inline-start:18px}
+#a11y{position:fixed;z-index:30;inset-inline-end:16px;bottom:18px;width:54px;height:54px;border-radius:50%;border:3px solid #fff;background:var(--ink);color:#fff;padding:9px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+@media(max-width:700px){#a11y{bottom:92px}}
+.panel{border:0;padding:0;margin:auto;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:#fff;color:var(--ink);box-shadow:0 20px 70px rgba(0,0,0,.45)}
+.panel::backdrop{background:rgba(15,18,40,.55)}.panel>div{padding:26px 24px}.panel h2{font-size:2.1rem;margin-bottom:18px}.panel h3{font-size:1.35rem;margin:20px 0 6px}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.panel button{min-height:54px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font:700 1.0625rem Heebo,Arial,sans-serif;cursor:pointer;padding:8px}
+.panel button:hover,.panel button[aria-pressed=true]{background:var(--ink);color:#fff}.panel .shut{width:100%;margin-top:10px;background:var(--sun)}.panel .shut:hover{color:#fff}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}html.still{scroll-behavior:auto}
+html.links :is(main,footer,header) a{outline:3px solid var(--red);outline-offset:3px;text-decoration:underline!important}
+html.plain :is(.hand,figcaption,.day)::after,html.plain :is(.hand,figcaption){font-family:Heebo,Arial,sans-serif!important;font-size:1.25rem!important}html.plain :is(h1,h2,h3,time,address){font-family:Heebo,Arial,sans-serif!important}
+html.hc{--red:#FFE14D}html.hc :is(body,header,nav,main,section,footer,.bar,.day,.pic,.reel li,.tags li,.extra>div,.pan,.panel,#box){background:#000!important;color:#fff!important}
+html.hc :is(.day,.pic,.tags li,.extra>div,.reel li,.panel){outline:2px solid #fff;box-shadow:none}
+html.hc :is(h1,h2,h3,p,b,span,strong,small,time,li,address,figcaption){color:#fff!important}html.hc h1{background:none!important;animation:none}
+html.hc main a:not(.btn),html.hc footer a,html.hc footer a *,html.hc header a,html.hc footer button{color:#FFE14D!important}
+html.hc :is(.btn,.give,.panel button,.reel button,#a11y),html.hc :is(.btn,.give) *{background:#FFE14D!important;color:#000!important;box-shadow:none}html.hc .panel button[aria-pressed=true]{background:#fff!important}
+html.hc :is(.scrap,.disc),html.hc .t::before,html.hc .b::after{display:none}html.hc .day::before,html.hc .press a::before{background:#000}html.hc .press a{outline:2px solid #fff}html.hc #burger{color:#fff}html.hc .day.now::after{background:#FFE14D;color:#000}
+</style>
+<button type="button" id="a11y" aria-label="אפשרויות נגישות" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5M12 15l-3.5 7M12 15l3.5 7"/></svg></button>
+<dialog class="panel" id="axp" aria-labelledby="axh"><div><h2 id="axh">נגישות</h2>
+<div id="opts"><button type="button" data-z="1">הגדלת טקסט</button><button type="button" data-z="-1">הקטנת טקסט</button><button type="button" data-c="hc" aria-pressed="false">ניגודיות גבוהה</button><button type="button" data-c="still" aria-pressed="false">עצירת תנועה</button><button type="button" data-c="links" aria-pressed="false">הדגשת קישורים</button><button type="button" data-c="plain" aria-pressed="false">גופן קריא</button><button type="button" id="axr">איפוס</button><button type="button" id="ax2">הצהרת נגישות</button></div>
+<p role="status" id="axs" style="margin-top:12px;min-height:1.6em"></p><button type="button" class="shut">סגירה</button></div></dialog>
+<dialog class="panel" id="axd" aria-labelledby="axdh"><div><h2 id="axdh">הצהרת נגישות</h2>
+<p>אנחנו רוצים שכל אחד ואחת יוכלו להשתמש באתר. האתר נבנה מתוך כוונה לעמוד בהנחיות WCAG 2.1 ברמה AA, שעליהן מבוסס התקן הישראלי 5568.</p>
+<h3>מה יש באתר</h3><p>ניווט מלא במקלדת, תיאורים לתמונות, התאמה לקוראי מסך, ותפריט להגדלת טקסט, ניגודיות גבוהה, עצירת תנועה, הדגשת קישורים וגופן קריא.</p>
+<h3>נתקלתם בבעיה?</h3><p>ספרו לנו ונשתדל לתקן: <a href="{IG}">הודעה באינסטגרם</a></p><p style="margin-top:14px">עודכן ב־27 בדצמבר 2026</p><button type="button" class="shut">סגירה</button></div></dialog>
