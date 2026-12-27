@@ -11,6 +11,7 @@ ART = [["12", 1113, 773], ["30", 1330, 780], ["09", 1157, 773], ["20", 842, 511]
 # '12': dict(he='שם', en='Name', sizes=[('50×70 ס״מ', '50×70 cm', 1000)]),
 PAINT = {
  '12': dict(he='חכמי בגדד', en='The Sages of Baghdad', sizes=[('פסיכדלי', 'Psychedelic', None), ('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 4000)]),
+ '30': dict(he='טיש חסידי', en='Hasidic Tish', sizes=[('רוחב 1 מטר, גובה 70 ס״מ', '1 m wide, 70 cm high', 3000)]),
 }
 BOOKS = [
     dict(id='tzinorot', price=200, img=('book-esther.webp', 815, 1490),
