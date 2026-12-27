@@ -36,6 +36,42 @@ PAINT = {
  '05': dict(he='דף תלמוד, מסכת ברכות, הדף הראשון', en='A Page of Talmud: Tractate Berakhot, the First Page', sizes=[('רוחב 70 ס״מ, גובה 1 מטר', '70 cm wide, 1 m high', 3000)]),
  '03': dict(he='אדם אור בקירוב', en='Man of Light, Close Up', sizes=[('רוחב 80 ס״מ, גובה 80 ס״מ', '80 cm wide, 80 cm high', 2000)]),
  '04': dict(he='חלל הצמצום', en='The Space of Tzimtzum', sizes=[('רוחב 50 ס״מ, גובה 50 ס״מ', '50 cm wide, 50 cm high', 1000)]),
+ # est=True: name, size and price are our estimates. After Avraham checks one, fix it and delete est=True (this also removes the note on its page).
+ '31': dict(he='מפל השפע', en='Waterfall of Abundance', est=True, sizes=[('רוחב 1.20 מטר, גובה 80 ס״מ', '1.20 m wide, 80 cm high', 4000)]),
+ '32': dict(he='מכונת הצבעים', en='The Color Machine', est=True, sizes=[('רוחב 80 ס״מ, גובה 60 ס״מ', '80 cm wide, 60 cm high', 3000)]),
+ '33': dict(he='לב המכונה', en='Heart of the Machine', est=True, sizes=[('רוחב 80 ס״מ, גובה 60 ס״מ', '80 cm wide, 60 cm high', 3000)]),
+ '34': dict(he='המפעל באופק', en='The Factory on the Horizon', est=True, sizes=[('רוחב 1 מטר, גובה 60 ס״מ', '1 m wide, 60 cm high', 3000)]),
+ '35': dict(he='מפרץ הספירות', en='Bay of the Sefirot', est=True, sizes=[('רוחב 1 מטר, גובה 70 ס״מ', '1 m wide, 70 cm high', 3000)]),
+ '36': dict(he='הגל', en='The Wave', est=True, sizes=[('רוחב 90 ס״מ, גובה 50 ס״מ', '90 cm wide, 50 cm high', 2500)]),
+ '37': dict(he='היושב במדבר', en='Seated in the Desert', est=True, sizes=[('רוחב 50 ס״מ, גובה 60 ס״מ', '50 cm wide, 60 cm high', 1500)]),
+ '38': dict(he='מרכבה על שפת הים', en='Chariot by the Sea', est=True, sizes=[('רוחב 80 ס״מ, גובה 60 ס״מ', '80 cm wide, 60 cm high', 3000)]),
+ '40': dict(he='עמוד החשמל', en='The Electric Pole', est=True, sizes=[('רוחב 60 ס״מ, גובה 1 מטר', '60 cm wide, 1 m high', 3000)]),
+ '41': dict(he='עשר המכות', en='The Ten Plagues', est=True, sizes=[('רוחב 60 ס״מ, גובה 1 מטר', '60 cm wide, 1 m high', 3000)]),
+ '42': dict(he='היכל הספירות', en='Hall of the Sefirot', est=True, sizes=[('רוחב 70 ס״מ, גובה 90 ס״מ', '70 cm wide, 90 cm high', 3000)]),
+ '43': dict(he='תפילה בסערה', en='Prayer in the Storm', est=True, sizes=[('רוחב 80 ס״מ, גובה 80 ס״מ', '80 cm wide, 80 cm high', 3000)]),
+ '45': dict(he='קבר רחל', en='Rachel’s Tomb', est=True, sizes=[('רוחב 70 ס״מ, גובה 1 מטר', '70 cm wide, 1 m high', 3000)]),
+ '46': dict(he='מפת הספירות', en='Map of the Sefirot', est=True, sizes=[('רוחב 1.20 מטר, גובה 80 ס״מ', '1.20 m wide, 80 cm high', 4000)]),
+ '47': dict(he='באר מרים', en='Miriam’s Well', est=True, sizes=[('רוחב 1.50 מטר, גובה 1 מטר', '1.50 m wide, 1 m high', 4000)]),
+ '48': dict(he='ניצוצות', en='Sparks', est=True, sizes=[('רוחב 60 ס״מ, גובה 90 ס״מ', '60 cm wide, 90 cm high', 3000)]),
+ '49': dict(he='הכנר על שפת הים', en='The Fiddler by the Sea', est=True, sizes=[('רוחב 50 ס״מ, גובה 35 ס״מ', '50 cm wide, 35 cm high', 1000)]),
+ '50': dict(he='שניים על הגל', en='Two on the Wave', est=True, sizes=[('רוחב 50 ס״מ, גובה 35 ס״מ', '50 cm wide, 35 cm high', 1000)]),
+ '51': dict(he='שישה חסידים', en='Six Hasidim', est=True, sizes=[('רוחב 80 ס״מ, גובה 50 ס״מ', '80 cm wide, 50 cm high', 2000)]),
+ '52': dict(he='בין הים למדבר', en='Between Sea and Desert', est=True, sizes=[('רוחב 35 ס״מ, גובה 50 ס״מ', '35 cm wide, 50 cm high', 1000)]),
+ '53': dict(he='אמ״ש: אוויר, מים, אש', en='Air, Water, Fire', est=True, sizes=[('רוחב 50 ס״מ, גובה 70 ס״מ', '50 cm wide, 70 cm high', 1500)]),
+ '54': dict(he='תפילה מול הצינורות', en='Prayer Before the Pipes', est=True, sizes=[('רוחב 50 ס״מ, גובה 50 ס״מ', '50 cm wide, 50 cm high', 2000)]),
+ '55': dict(he='מדרגות הנשמות', en='Stairs of the Souls', est=True, sizes=[('רוחב 75 ס״מ, גובה 1 מטר', '75 cm wide, 1 m high', 3000)]),
+ '56': dict(he='הרי המדבר', en='Desert Mountains', est=True, sizes=[('רוחב 80 ס״מ, גובה 50 ס״מ', '80 cm wide, 50 cm high', 2000)]),
+ '57': dict(he='הוואדי', en='The Wadi', est=True, sizes=[('רוחב 35 ס״מ, גובה 50 ס״מ', '35 cm wide, 50 cm high', 1000)]),
+ '58': dict(he='מגדל הארמונות', en='Tower of Palaces', est=True, sizes=[('רוחב 50 ס״מ, גובה 1.60 מטר', '50 cm wide, 1.60 m high', 4000)]),
+ '59': dict(he='מגדל התפילין', en='The Tefillin Tower', est=True, sizes=[('רוחב 50 ס״מ, גובה 70 ס״מ', '50 cm wide, 70 cm high', 1500)]),
+ '60': dict(he='תפילין של ברזל', en='Iron Tefillin', est=True, sizes=[('רוחב 80 ס״מ, גובה 80 ס״מ', '80 cm wide, 80 cm high', 3000)]),
+ '61': dict(he='תפילה באש', en='Prayer in Fire', est=True, sizes=[('רוחב 50 ס״מ, גובה 50 ס״מ', '50 cm wide, 50 cm high', 2000)]),
+ '62': dict(he='העיר העתיקה', en='The Old City', est=True, sizes=[('רוחב 70 ס״מ, גובה 50 ס״מ', '70 cm wide, 50 cm high', 1500)]),
+ '63': dict(he='כ״ב אותיות', en='The Twenty-Two Letters', est=True, sizes=[('רוחב 60 ס״מ, גובה 80 ס״מ', '60 cm wide, 80 cm high', 3000)]),
+ '65': dict(he='רחוב הספירות', en='Street of the Sefirot', est=True, sizes=[('רוחב 1 מטר, גובה 1 מטר', '1 m wide, 1 m high', 4000)]),
+ '66': dict(he='היכל העמודים', en='Hall of Pillars', est=True, sizes=[('רוחב 1 מטר, גובה 90 ס״מ', '1 m wide, 90 cm high', 4000)]),
+ '67': dict(he='אור על ההרים', en='Light on the Mountains', est=True, sizes=[('רוחב 80 ס״מ, גובה 50 ס״מ', '80 cm wide, 50 cm high', 2000)]),
+ '68': dict(he='מגדל האור', en='Tower of Light', est=True, sizes=[('רוחב 50 ס״מ, גובה 70 ס״מ', '50 cm wide, 70 cm high', 1500)]),
 }
 MEDIUM = {'he': 'אקריליק על קנבס', 'en': 'Acrylic on canvas'}   # shown under every painting except NO_MEDIUM
 NO_MEDIUM = {'37', '38', '49', '50', '52', '53', '56', '57', '62', '67', '68'}   # sand, straw, board or drawing: ask Avraham what to write
@@ -183,10 +219,10 @@ TXT = {
     buy='Order this book', last='Last copies', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About Avraham Guy', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', back='All books', prev='Previous book', next='Next book', all='All books', steps='Tap the order button by a book or a painting and send us a message with its name. We’ll get back to you to arrange payment and shipping.', cover='Cover of'),
 }
 MORE = {
- 'he': dict(nav=(('shop','ספרים'),('art','ציורים'),('author','על אברהם גיא'),('order','איך מזמינים')), skip='דילוג לתוכן', books='הספרים', w1='ספרים וציורים', d1='ספרים', d2='ציורים', n1='{} ספרים, מ־₪{:,}', n2='{} ציורים, מ־₪{:,}', g1='לכל הספרים', g2='לכל הציורים', zp='התמונה הקודמת', znx='התמונה הבאה', art='הציורים', artp='הציורים של אברהם גיא שואבים השראה מהזוהר, מהגמרא ומהקבלה.', allart='עוד ציורים', pno='ציור', by1='אברהם גיא', soon='המחיר יתווסף בקרוב', order='להזמנת הציור', askp='שאלו על הציור', say='ההזמנה בהודעה באינסטגרם. כתבו בה את שם הציור.', cm='ס״מ', fp='מחיר', fs='גודל', fo='סדר', any='הכול', p1='עד ₪2,000', p3='מעל ₪3,000', s1='עד 60 ס״מ', s2='61–100 ס״מ', s3='מעל 1 מטר', o0='מומלצים', o1='מהזול ליקר', o2='מהיקר לזול', count='# ציורים', none='אין כרגע ציורים כאלה. נסו מחיר או גודל אחר.', rm='איך זה נראה על הקיר', work='יצירה של אברהם גיא, מספר',
+ 'he': dict(nav=(('shop','ספרים'),('art','ציורים'),('author','על אברהם גיא'),('order','איך מזמינים')), skip='דילוג לתוכן', books='הספרים', w1='ספרים וציורים', d1='ספרים', d2='ציורים', n1='{} ספרים, מ־₪{:,}', n2='{} ציורים, מ־₪{:,}', g1='לכל הספרים', g2='לכל הציורים', zp='התמונה הקודמת', znx='התמונה הבאה', art='הציורים', artp='הציורים של אברהם גיא שואבים השראה מהזוהר, מהגמרא ומהקבלה.', allart='עוד ציורים', pno='ציור', by1='אברהם גיא', soon='המחיר יתווסף בקרוב', order='להזמנת הציור', askp='שאלו על הציור', say='ההזמנה בהודעה באינסטגרם. כתבו בה את שם הציור.', cm='ס״מ', est='הגודל והמחיר משוערים ויאושרו סופית בהודעה.', fp='מחיר', fs='גודל', fo='סדר', any='הכול', p1='עד ₪2,000', p3='מעל ₪3,000', s1='עד 60 ס״מ', s2='61–100 ס״מ', s3='מעל 1 מטר', o0='מומלצים', o1='מהזול ליקר', o2='מהיקר לזול', count='# ציורים', none='אין כרגע ציורים כאלה. נסו מחיר או גודל אחר.', rm='איך זה נראה על הקיר', work='יצירה של אברהם גיא, מספר',
    cards=(('sun','ציורים למכירה','התאהבתם בציור? כתבו לנו איזה, ונחזור אליכם עם הפרטים.','לפרטים על ציור'),('blue','תלמוד שבע הארצות','חוברת בת 44 עמודים. מסע מהמקורות ועד המפגש האישי שלכם, על פי הזוהר, ספר יצירה, הרמ״ק, האר״י ורבי נחמן.','אני רוצה חוברת'),('sun','חולצות וכיפות','חולצה או כיפה בהזמנה אישית. כתבו לנו מה תרצו.','להזמנה אישית')),
    ig='אינסטגרם', stmt='הצהרת נגישות', top='חזרה למעלה', by='האתר עוצב ונבנה על ידי', me='אביחי אהרוני', lang=('en','English'), menu='תפריט ראשי', sn='אברהם גיא אומנות'),
- 'en': dict(nav=(('shop','Books'),('art','Paintings'),('author','About Avraham Guy'),('order','How to order')), skip='Skip to content', books='The books', w1='Books and paintings', d1='Books', d2='Paintings', n1='{} books, from ₪{:,}', n2='{} paintings, from ₪{:,}', g1='See all the books', g2='See all the paintings', zp='Previous image', znx='Next image', art='Paintings', artp='Avraham Guy’s paintings draw on the Zohar, the Gemara and Kabbalah.', allart='More paintings', pno='Painting', by1='Avraham Guy', soon='Price coming soon', order='Order this painting', askp='Ask about this painting', say='You order by Instagram message. Include the painting’s name.', cm='cm', fp='Price', fs='Size', fo='Sort by', any='All', p1='Up to ₪2,000', p3='Over ₪3,000', s1='Up to 60 cm', s2='61–100 cm', s3='Over 1 m', o0='Recommended', o1='Price: low to high', o2='Price: high to low', count='# paintings', none='No paintings like that right now. Try another price or size.', rm='See it on a wall', work='Work by Avraham Guy, number',
+ 'en': dict(nav=(('shop','Books'),('art','Paintings'),('author','About Avraham Guy'),('order','How to order')), skip='Skip to content', books='The books', w1='Books and paintings', d1='Books', d2='Paintings', n1='{} books, from ₪{:,}', n2='{} paintings, from ₪{:,}', g1='See all the books', g2='See all the paintings', zp='Previous image', znx='Next image', art='Paintings', artp='Avraham Guy’s paintings draw on the Zohar, the Gemara and Kabbalah.', allart='More paintings', pno='Painting', by1='Avraham Guy', soon='Price coming soon', order='Order this painting', askp='Ask about this painting', say='You order by Instagram message. Include the painting’s name.', cm='cm', est='Size and price are estimates, to be confirmed by message.', fp='Price', fs='Size', fo='Sort by', any='All', p1='Up to ₪2,000', p3='Over ₪3,000', s1='Up to 60 cm', s2='61–100 cm', s3='Over 1 m', o0='Recommended', o1='Price: low to high', o2='Price: high to low', count='# paintings', none='No paintings like that right now. Try another price or size.', rm='See it on a wall', work='Work by Avraham Guy, number',
    cards=(('sun','Paintings for sale','Fallen for a painting? Tell us which one and we’ll get back to you with the details.','Ask about a painting'),('blue','Study of the Seven Lands','A 44-page booklet. A journey from traditional sources to your own personal encounter, drawing on the Zohar, Sefer Yetzirah, the Ramak, the Ari and Rabbi Nachman.','Get the booklet'),('sun','Shirts and kippot','A shirt or a kippah, made to order. Tell us what you’d like.','Place a custom order')),
    ig='Instagram', stmt='Accessibility statement', top='Back to top', by='Site designed and built by', me='Avihay Aharony', lang=('he','עברית'), menu='Main menu', sn='Avraham Guy Art'),
 }
@@ -358,7 +394,7 @@ def painting(n, i, w, h, l, t, m):
     rows = d.get('sizes', []); price = next((p for _, _, p in rows if p), None); size = next((cm(en) for _, en, _ in rows if cm(en)), None)
     med = '' if n in NO_MEDIUM else f'<span>{MEDIUM[l]}</span>'
     cap = f'<b>{name}</b><span>{m["by1"]}</span>{med}' + ''.join(f'<span>{he if l == "he" else en}</span>' for he, en, _ in rows)
-    cap += (f'<span class="zp">₪{price:,}</span>' if price else f'<span class="zq">{m["soon"]}</span>') + f'<a class="btn" href="{ORDER}">{m["order"] if price else m["askp"]}</a><small>{m["say"]}</small>'
+    cap += (f'<span class="zp">₪{price:,}</span>' if price else f'<span class="zq">{m["soon"]}</span>') + f'<a class="btn" href="{ORDER}">{m["order"] if price else m["askp"]}</a><small>{m["say"]}</small>' + (f'<small>{m["est"]}</small>' if d.get('est') else '')
     btn = zoom(f'art{n}.webp', w, h, f'{name}, {m["by1"]}', t, cap=cap)
     if size: btn = btn.replace('class="z"', f'class="z" data-w="{size[0]}"', 1)
     line = f'<p>{size[0]}×{size[1]} {m["cm"]}</p>' if size else ''
