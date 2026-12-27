@@ -6,7 +6,7 @@ SITE = 'https://hameever.avihaydigital.com/'
 IG = 'https://www.instagram.com/avrahamguy.art/'
 ORDER = 'https://ig.me/m/avrahamguy.art'   # where the order buttons lead
 LAYOUT = 'shelf'
-ART = [["12", 1113, 773], ["09", 1157, 773], ["16", 1160, 773], ["10", 1143, 772], ["02", 1170, 585], ["17", 1169, 773], ["18", 1153, 773], ["08", 1060, 773], ["13", 1118, 773], ["19", 786, 773], ["15", 772, 773], ["07", 1058, 774], ["14", 548, 771], ["20", 587, 369], ["21", 522, 773], ["11", 1170, 524], ["06", 330, 430], ["03", 392, 438], ["04", 424, 490], ["05", 385, 600], ["01", 1186, 790]]
+ART = [["12", 1113, 773], ["30", 1330, 780], ["09", 1157, 773], ["20", 842, 511], ["10", 1143, 772], ["28", 1199, 869], ["16", 1160, 773], ["06", 551, 517], ["17", 1169, 773], ["02", 1170, 585], ["18", 1153, 773], ["08", 1060, 773], ["26", 792, 991], ["13", 1118, 773], ["25", 607, 991], ["19", 786, 773], ["15", 772, 773], ["27", 693, 991], ["07", 1058, 774], ["14", 548, 771], ["21", 522, 773], ["22", 693, 991], ["11", 1170, 524], ["23", 693, 991], ["24", 521, 991], ["05", 677, 991], ["03", 392, 438], ["04", 424, 490], ["29", 1199, 634], ["01", 1186, 790]]
 BOOKS = [
     dict(id='tzinorot', price=200, img=('book-esther.webp', 815, 1490),
          more=[('book-esther-1.webp', 933, 1400, 'הפתיחה: ויהי בימי אחשורוש, מעל ארמון של צינורות', 'The opening page, above a palace of pipes'),
@@ -151,10 +151,10 @@ TXT = {
     buy='Order this book', last='Last copies', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About Avraham Guy', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', back='All books', prev='Previous book', next='Next book', all='All books', steps='Tap “Order this book” and send a message with its name. We’ll get back to you to arrange payment and shipping.', cover='Cover of'),
 }
 MORE = {
- 'he': dict(nav=(('shop','ספרים'),('art','ציורים'),('author','על אברהם גיא'),('order','איך מזמינים')), skip='דילוג לתוכן', art='הציורים', artp='הציורים של אברהם גיא שואבים השראה מהזוהר, מהגמרא ומהקבלה.', allart='לכל 21 היצירות', work='יצירה של אברהם גיא, מספר',
+ 'he': dict(nav=(('shop','ספרים'),('art','ציורים'),('author','על אברהם גיא'),('order','איך מזמינים')), skip='דילוג לתוכן', art='הציורים', artp='הציורים של אברהם גיא שואבים השראה מהזוהר, מהגמרא ומהקבלה.', allart=f'לכל {len(ART)} היצירות', work='יצירה של אברהם גיא, מספר',
    cards=(('sun','ציורים למכירה','התאהבתם בציור? כתבו לנו איזה, ונחזור אליכם עם הפרטים.','לפרטים על ציור'),('blue','תלמוד שבע הארצות','חוברת בת 44 עמודים. מסע מהמקורות ועד המפגש האישי שלכם, על פי הזוהר, ספר יצירה, הרמ״ק, האר״י ורבי נחמן.','אני רוצה חוברת'),('paper','חולצות וכיפות','חולצה או כיפה בהזמנה אישית. כתבו לנו מה תרצו.','להזמנה אישית')),
    ig='אינסטגרם', stmt='הצהרת נגישות', top='חזרה למעלה', by='האתר עוצב ונבנה על ידי', me='אביחי אהרוני', lang=('en','English'), menu='תפריט ראשי', sn='הוצאת המעבר'),
- 'en': dict(nav=(('shop','Books'),('art','Paintings'),('author','About Avraham Guy'),('order','How to order')), skip='Skip to content', art='Paintings', artp='Avraham Guy’s paintings draw on the Zohar, the Gemara and Kabbalah.', allart='See all 21 works', work='Work by Avraham Guy, number',
+ 'en': dict(nav=(('shop','Books'),('art','Paintings'),('author','About Avraham Guy'),('order','How to order')), skip='Skip to content', art='Paintings', artp='Avraham Guy’s paintings draw on the Zohar, the Gemara and Kabbalah.', allart=f'See all {len(ART)} works', work='Work by Avraham Guy, number',
    cards=(('sun','Paintings for sale','Fallen for a painting? Tell us which one and we’ll get back to you with the details.','Ask about a painting'),('blue','Study of the Seven Lands','A 44-page booklet. A journey from traditional sources to your own personal encounter, drawing on the Zohar, Sefer Yetzirah, the Ramak, the Ari and Rabbi Nachman.','Get the booklet'),('paper','Shirts and kippot','A shirt or a kippah, made to order. Tell us what you’d like.','Place a custom order')),
    ig='Instagram', stmt='Accessibility statement', top='Back to top', by='Site designed and built by', me='Avihay Aharony', lang=('he','עברית'), menu='Main menu', sn='HaMe’ever Publishing'),
 }
@@ -286,7 +286,7 @@ R = lambda n: (ROOT/'tools'/n).read_text('utf8')
 for l, t in TXT.items():
     m = MORE[l]; url = SITE if l == 'he' else SITE+'en.html'
     nav = ''.join(f'<a href="#{i}">{x}</a>' for i, x in m['nav'])
-    wall = ''.join(zoom(f'art{n}.webp', w, h, f'{m["work"]} {i}', t).replace('?v=2', '') for i, (n, w, h) in enumerate(ART, 1))
+    wall = ''.join(zoom(f'art{n}.webp', w, h, f'{m["work"]} {i}', t) for i, (n, w, h) in enumerate(ART, 1))
     cards = ''.join(f'<div style="background:var(--{c})"><h3>{a}</h3><p>{p}</p><a class="btn" href="{ORDER}">{b}</a></div>' for c, a, p, b in m['cards'])
     page = f'''<!DOCTYPE html>
 <html class="{LAYOUT}" lang="{l}" dir="{'rtl' if l == 'he' else 'ltr'}">
