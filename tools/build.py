@@ -213,10 +213,10 @@ BOOKS = [
 ]
 TXT = {
  'he': dict(out='index.html', other='en.html', title='אברהם גיא אומנות | ספרים וציורים', h='אברהם גיא אומנות', kind='נובלות גרפיות',
-    desc='החנות של אברהם גיא: נובלות גרפיות וציורים בהשראת הזוהר, התלמוד והקבלה. כל הספרים, הציורים והמחירים.',
+    desc='האתר של הצייר אברהם גיא: ציורים מקוריים למכירה, נובלות גרפיות וקומיקס יהודי בהשראת הזוהר, התלמוד והקבלה. כל הציורים, הספרים והמחירים.',
     buy='להזמנת הספר', last='עותקים אחרונים', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', inside='הצצה פנימה', about='על אברהם גיא', bio='עושר הביטוי של האמנות הפלסטית והקולנוע הן תבנית נוף מולדתו של אברהם גיא, בסביבת אמנים ביפו בה גדל ובלימודיו בבית ספר אבני. בגיל 22 פילס את דרכו אל היהדות וגילה עולם הפוך. עולם מילולי, מצומצם בויזואליות ועשיר בתכניו המופשטים. לדבריו, תיקון העולם על פי הקבלה הוא חיבור העליונים עם התחתונים. בשנים האחרונות הוא רואה אתגר לבטא את פנימיות התכנים אותם הוא לומד בכלים החיצוניים אותם ספג מינקותו. מרחב הפעולה של אברהם גיא הוא עולם הקומיקס האוונגארדי, המדע הבדיוני והנובלה הגראפית האפילה של שני העשורים האחרונים – אל תוכו הוא יוצק תוכן מפתיע.', zoom='הגדלה', close='סגירה', how='איך מזמינים?', back='לכל הספרים', prev='הספר הקודם', next='הספר הבא', all='כל הספרים', steps='לוחצים על כפתור ההזמנה ליד הספר או הציור ונפתחת הודעת וואטסאפ מוכנה עם השם שלו. שולחים, וחוזרים אליכם לתאם תשלום ומשלוח.', cover='כריכת הספר'),
  'en': dict(out='en.html', other='index.html', title='Avraham Guy Art | Books and paintings', h='Avraham Guy Art', kind='Graphic novellas',
-    desc='Avraham Guy’s shop: graphic novellas and paintings inspired by the Zohar, the Talmud and Kabbalah. All the books, paintings and prices.',
+    desc='Artist Avraham Guy: original paintings for sale, graphic novellas and Jewish comics inspired by the Zohar, the Talmud and Kabbalah. All the paintings, books and prices.',
     buy='Order this book', last='Last copies', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About Avraham Guy', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', back='All books', prev='Previous book', next='Next book', all='All books', steps='Tap the order button by a book or a painting and a WhatsApp message opens with its name already in it. Send it, and we’ll get back to you to arrange payment and shipping.', cover='Cover of'),
 }
 MORE = {
@@ -389,6 +389,24 @@ def welcome(l, t, m):
 '''
 def one(pat, s):
     m = re.search(pat, s, re.S); assert m, pat; return m.group(0)
+def who(l, m):
+    """For Google: the site, the artist and his paintings. Our own estimates (est) go without a size or a price."""
+    a = {'@type': 'Person', '@id': SITE + '#artist', 'name': m['by1'], 'alternateName': 'Avraham Guy' if l == 'he' else 'אברהם גיא', 'jobTitle': 'אמן, צייר ויוצר נובלות גרפיות' if l == 'he' else 'Artist, painter and graphic novelist', 'url': SITE, 'sameAs': ['https://www.instagram.com/avrahamguy.art/']}
+    out = [{'@type': 'WebSite', 'name': m['sn'], 'alternateName': ['אברהם גיא אמנות', 'אברהם גיא', 'Avraham Guy Art'], 'url': SITE}, a]
+    for n, w, h in ART:
+        d = PAINT[n]; v = {'@type': 'VisualArtwork', 'name': d[l], 'artform': 'ציור' if l == 'he' else 'Painting', 'image': f'{SITE}img/art{n}.webp', 'creator': {'@id': a['@id']}}
+        if n not in NO_MEDIUM: v['artMedium'] = MEDIUM[l]
+        c = next((cm(en) for _, en, _ in d['sizes'] if cm(en)), None); price = next((p for _, _, p in d['sizes'] if p), None)
+        if c and not d.get('est'): v['width'], v['height'] = f'{c[0]} cm', f'{c[1]} cm'
+        if price and not d.get('est'): v['offers'] = {'@type': 'Offer', 'price': price, 'priceCurrency': 'ILS', 'url': SITE + '#art'}
+        out.append(v)
+    return {'@context': 'https://schema.org', '@graph': out}
+def sitemap():
+    """Both pages and, for Google Images, every book cover and painting."""
+    pics = [b['img'][0] for b in BOOKS] + [f'art{n}.webp' for n, _, _ in ART]
+    im = ''.join(f'<image:image><image:loc>{SITE}img/{f}</image:loc></image:image>' for f in pics)
+    alt = f'<xhtml:link rel="alternate" hreflang="he" href="{SITE}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}en.html"/>'
+    (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + ''.join(f'<url><loc>{u}</loc>{alt}{im}</url>' for u in (SITE, SITE + 'en.html')) + '</urlset>\n', 'utf8')
 def small(f):
     """The light copy (900px at most) that the page itself shows. Made here when missing: after changing a picture, delete its copy in img/s."""
     from PIL import Image
@@ -466,7 +484,7 @@ for l, t in TXT.items():
 <meta property="og:type" content="website"><meta property="og:title" content="{t["title"]}"><meta property="og:description" content="{MORE[l]["og"]}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="{m["sn"]}">
 <meta property="og:image" content="{SITE}img/share-{l}.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="{t["title"]}"><meta property="og:locale" content="{"he_IL" if l == "he" else "en_US"}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icon-a-48.png"><link rel="apple-touch-icon" href="img/icon-a-180.png"><meta name="theme-color" content="#6CC4E0">
-{data(l, t)}<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebSite","name":m["sn"],"url":SITE},ensure_ascii=False)}</script>
+{data(l, t)}<script type="application/ld+json">{json.dumps(who(l, m),ensure_ascii=False).replace("</","<" + chr(92) + "/")}</script>
 <script>document.documentElement.classList.add("js")</script>
 {R("base.css.html")}
 </head>
@@ -499,3 +517,4 @@ const $=i=>document.getElementById(i), root=document.documentElement;
 </html>
 '''
     (ROOT/t['out']).write_text(page, 'utf8'); print(t['out'], len(page))
+sitemap()
