@@ -337,9 +337,14 @@ function hang(){const z=$('zoom');if(!z.classList.contains('room'))return;const 
   v.style.width=210*k+'px';v.style.left=(W-210*k)/2+'px';v.style.top=H*.9-84*k+'px'}
 $('zr').onclick=()=>room(!$('zoom').classList.contains('room'));addEventListener('resize',()=>$('zoom').open&&hang());
 const zd=$('zoom'),zi=zd.querySelector('img');let zs=[],za=0,zx=null;
-function show(n){za=(n+zs.length)%zs.length;const i=zs[za].querySelector('img');zi.src=i.src;zi.alt=i.alt;
+/* small picture on the page, full one when enlarged; a picture that fails is asked for once more, from its other file */
+const full=i=>i.src.replace('/img/s/','/img/');
+function again(i){if(i.dataset.r||!i.src.includes('/img/s/'))return;i.dataset.r=1;setTimeout(()=>{i.src=full(i)+'&r=1'},600)}
+addEventListener('error',e=>{if(e.target.tagName==='IMG')again(e.target)},true);
+document.querySelectorAll('main img').forEach(i=>{if(i.complete&&!i.naturalWidth&&i.loading!=='lazy')again(i)});
+function show(n){za=(n+zs.length)%zs.length;const i=zs[za].querySelector('img');const f=full(i),b=new Image();zi.src=i.src;zi.alt=i.alt;b.onload=()=>{if(zs[za].querySelector('img')===i)zi.src=f};b.src=f;
   $('zcap').innerHTML=zs[za].dataset.cap||'';zd.classList.toggle('dim',!!zs[za].dataset.w);if(!zs[za].dataset.w)room(false);else hang();$('zn').textContent=(za+1)+' / '+zs.length;
-  [1,-1].forEach(d=>{new Image().src=zs[(za+d+zs.length)%zs.length].querySelector('img').src})}
+  [1,-1].forEach(d=>{new Image().src=full(zs[(za+d+zs.length)%zs.length].querySelector('img'))})}
 document.querySelectorAll('.z').forEach(b=>b.onclick=()=>{const shop=b.closest('.wall');zs=shop?hits.map(l=>l.querySelector('.z')):[...b.closest('.book').querySelectorAll('.z')];zd.classList.toggle('shop',!!shop);room(false);zd.classList.toggle('solo',zs.length<2);zd.showModal();show(zs.indexOf(b))});
 const fwd=root.dir==='rtl'?-1:1;
 $('znext').onclick=()=>show(za+1);$('zprev').onclick=()=>show(za-1);$('zx').onclick=()=>zd.close();
@@ -370,13 +375,13 @@ def catalog(l, t):
     li = ''
     for b in BOOKS:
         f, w, h = b['img']; tag = f'<span class="tag">{label(b, l, t)}</span>' if label(b, l, t) else ''
-        li += f'<li><a href="#{b["id"]}">{tag}<img src="img/{f}?v=3" width="{w}" height="{h}" alt=""><b>{b[l][0]}</b><i>' + (f'₪{b["price"]}' if b['price'] else t['ask']) + '</i></a></li>\n'
+        li += f'<li><a href="#{b["id"]}">{tag}<img src="{small(f)}" width="{w}" height="{h}" alt=""><b>{b[l][0]}</b><i>' + (f'₪{b["price"]}' if b['price'] else t['ask']) + '</i></a></li>\n'
     return f'<ul class="cat" aria-label="{t["all"]}">\n{li}</ul>'
 def welcome(l, t, m):
     """The entrance: who this is, and one door to the books and one to the paintings. Counts and lowest prices follow the lists."""
     covers = [next(b for b in BOOKS if b['id'] == i) for i in ('bereshit', 'tzinorot', 'talsam')]
-    bk = ''.join(f'<img src="img/{b["img"][0]}?v=2" width="{b["img"][1]}" height="{b["img"][2]}" alt="">' for b in covers)
-    pt = ''.join(f'<img src="img/art{n}.webp?v=3" width="{w}" height="{h}" alt="">' for k in ('20', '55', '12') for n, w, h in ART if n == k)
+    bk = ''.join(f'<img src="{small(b["img"][0])}" width="{b["img"][1]}" height="{b["img"][2]}" alt="">' for b in covers)
+    pt = ''.join(f'<img src="{small(f"art{n}.webp")}" width="{w}" height="{h}" alt="">' for k in ('20', '55', '12') for n, w, h in ART if n == k)
     low = min(p for d in PAINT.values() for _, _, p in d['sizes'] if p)
     door = lambda c, to, pics, name, n, go: f'<a class="door {c}" href="#{to}"><span class="pics">{pics}</span><span class="say"><b>{name}</b><span>{n}</span><i class="btn">{go}</i></span></a>'
     return f'''<section id="home"><div class="in"><h1>{t["h"]}</h1><p class="who">{m["w1"]}</p>
@@ -384,8 +389,15 @@ def welcome(l, t, m):
 '''
 def one(pat, s):
     m = re.search(pat, s, re.S); assert m, pat; return m.group(0)
+def small(f):
+    """The light copy (900px at most) that the page itself shows. Made here when missing: after changing a picture, delete its copy in img/s."""
+    from PIL import Image
+    a, b = ROOT/'img'/f, ROOT/'img'/'s'/f
+    if not b.exists():
+        b.parent.mkdir(exist_ok=True); im = Image.open(a).convert('RGB'); im.thumbnail((900, 900), Image.LANCZOS); im.save(b, quality=80, method=6)
+    return f'img/s/{f}?v=5'
 def zoom(f, w, h, alt, t, lazy=' loading="lazy"', cap=''):
-    return f'<button type="button" class="z"{cap and f' data-cap="{html.escape(cap)}"'} aria-label="{t["zoom"]}: {alt}"><img src="img/{f}?v=3" width="{w}" height="{h}"{lazy} alt="{alt}"></button>'
+    return f'<button type="button" class="z"{cap and f' data-cap="{html.escape(cap)}"'} aria-label="{t["zoom"]}: {alt}"><img src="{small(f)}" width="{w}" height="{h}"{lazy} alt="{alt}"></button>'
 def cm(en):
     m = re.match(r'([\d.]+) (m|cm) wide, ([\d.]+) (m|cm) high', en)
     return m and [round(float(m[a]) * (100 if m[a+1] == 'm' else 1)) for a in (1, 3)]
