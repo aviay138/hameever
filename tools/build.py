@@ -411,7 +411,7 @@ for l, t in TXT.items():
 <link rel="alternate" hreflang="he" href="{SITE}"><link rel="alternate" hreflang="en" href="{SITE}en.html">
 <meta property="og:type" content="website"><meta property="og:title" content="{t["title"]}"><meta property="og:description" content="{t["desc"]}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="{m["sn"]}">
 <meta property="og:image" content="{SITE}img/share3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="img/icon-48.png"><link rel="apple-touch-icon" href="img/icon-180.png"><meta name="theme-color" content="#6CC4E0">
+<link rel="icon" type="image/png" href="img/icon-a-48.png"><link rel="apple-touch-icon" href="img/icon-a-180.png"><meta name="theme-color" content="#6CC4E0">
 {data(l, t)}<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebSite","name":m["sn"],"url":SITE},ensure_ascii=False)}</script>
 <script>document.documentElement.classList.add("js")</script>
 {R("base.css.html")}
