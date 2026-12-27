@@ -175,25 +175,25 @@ BOOKS = [
                    en='The commentary is by the Kabbalist Rabbi Yaakov Koppel Lifshitz of Mezeritch, author of Sha’arei Gan Eden (The Gates of the Garden of Eden).')),
 ]
 TXT = {
- 'he': dict(out='index.html', other='en.html', title='הוצאת המעבר | נובלות גרפיות', h='הוצאת הַמֶּעֵבֵר', kind='נובלות גרפיות',
-    desc='הוצאת הַמֶּעֵבֵר: נובלות גרפיות וספרי קומיקס של אברהם גיא, עם סיפורים מהזוהר ומהתלמוד. הקטלוג המלא והמחירים.',
-    buy='להזמנת הספר', last='עותקים אחרונים', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', inside='הצצה פנימה', about='על אברהם גיא', bio='עושר הביטוי של האמנות הפלסטית והקולנוע הן תבנית נוף מולדתו של אברהם גיא, בסביבת אמנים ביפו בה גדל ובלימודיו בבית ספר אבני. בגיל 22 פילס את דרכו אל היהדות וגילה עולם הפוך. עולם מילולי, מצומצם בויזואליות ועשיר בתכניו המופשטים. לדבריו, תיקון העולם על פי הקבלה הוא חיבור העליונים עם התחתונים. בשנים האחרונות הוא רואה אתגר לבטא את פנימיות התכנים אותם הוא לומד בכלים החיצוניים אותם ספג מינקותו. מרחב הפעולה של אברהם גיא הוא עולם הקומיקס האוונגארדי, המדע הבדיוני והנובלה הגראפית האפילה של שני העשורים האחרונים – אל תוכו הוא יוצק תוכן מפתיע.', zoom='הגדלה', close='סגירה', how='איך מזמינים?', back='לכל הספרים', prev='הספר הקודם', next='הספר הבא', all='כל הספרים', steps='לוחצים על ״להזמנת הספר״ ושולחים הודעה עם שם הספר. חוזרים אליכם לתאם תשלום ומשלוח.', cover='כריכת הספר'),
- 'en': dict(out='en.html', other='index.html', title='HaMe’ever Publishing | Graphic novellas', h='HaMe’ever Publishing', kind='Graphic novellas',
-    desc='HaMe’ever Publishing: graphic novellas and comic books by Avraham Guy, with stories from the Zohar and the Talmud. Full catalogue and prices.',
-    buy='Order this book', last='Last copies', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About Avraham Guy', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', back='All books', prev='Previous book', next='Next book', all='All books', steps='Tap “Order this book” and send a message with its name. We’ll get back to you to arrange payment and shipping.', cover='Cover of'),
+ 'he': dict(out='index.html', other='en.html', title='הוצאת המעבר | ספרים וציורים', h='הוצאת הַמֶּעֵבֵר', kind='נובלות גרפיות',
+    desc='החנות של אברהם גיא: נובלות גרפיות וציורים בהשראת הזוהר, התלמוד והקבלה. כל הספרים, הציורים והמחירים.',
+    buy='להזמנת הספר', last='עותקים אחרונים', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', inside='הצצה פנימה', about='על אברהם גיא', bio='עושר הביטוי של האמנות הפלסטית והקולנוע הן תבנית נוף מולדתו של אברהם גיא, בסביבת אמנים ביפו בה גדל ובלימודיו בבית ספר אבני. בגיל 22 פילס את דרכו אל היהדות וגילה עולם הפוך. עולם מילולי, מצומצם בויזואליות ועשיר בתכניו המופשטים. לדבריו, תיקון העולם על פי הקבלה הוא חיבור העליונים עם התחתונים. בשנים האחרונות הוא רואה אתגר לבטא את פנימיות התכנים אותם הוא לומד בכלים החיצוניים אותם ספג מינקותו. מרחב הפעולה של אברהם גיא הוא עולם הקומיקס האוונגארדי, המדע הבדיוני והנובלה הגראפית האפילה של שני העשורים האחרונים – אל תוכו הוא יוצק תוכן מפתיע.', zoom='הגדלה', close='סגירה', how='איך מזמינים?', back='לכל הספרים', prev='הספר הקודם', next='הספר הבא', all='כל הספרים', steps='לוחצים על כפתור ההזמנה ליד הספר או הציור ושולחים לנו הודעה עם השם שלו. חוזרים אליכם לתאם תשלום ומשלוח.', cover='כריכת הספר'),
+ 'en': dict(out='en.html', other='index.html', title='HaMe’ever Publishing | Books and paintings', h='HaMe’ever Publishing', kind='Graphic novellas',
+    desc='Avraham Guy’s shop: graphic novellas and paintings inspired by the Zohar, the Talmud and Kabbalah. All the books, paintings and prices.',
+    buy='Order this book', last='Last copies', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About Avraham Guy', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', back='All books', prev='Previous book', next='Next book', all='All books', steps='Tap the order button by a book or a painting and send us a message with its name. We’ll get back to you to arrange payment and shipping.', cover='Cover of'),
 }
 MORE = {
- 'he': dict(nav=(('shop','ספרים'),('art','ציורים'),('author','על אברהם גיא'),('order','איך מזמינים')), skip='דילוג לתוכן', zp='התמונה הקודמת', znx='התמונה הבאה', art='הציורים', artp='הציורים של אברהם גיא שואבים השראה מהזוהר, מהגמרא ומהקבלה.', allart='עוד ציורים', pno='ציור', by1='אברהם גיא', soon='המחיר יתווסף בקרוב', order='להזמנת הציור', askp='שאלו על הציור', say='ההזמנה בהודעה באינסטגרם. כתבו בה את שם הציור.', cm='ס״מ', fp='מחיר', fs='גודל', fo='סדר', any='הכול', p1='עד ₪2,000', p3='מעל ₪3,000', s1='עד 60 ס״מ', s2='61–100 ס״מ', s3='מעל 1 מטר', o0='מומלצים', o1='מהזול ליקר', o2='מהיקר לזול', count='# ציורים', none='אין כרגע ציורים כאלה. נסו מחיר או גודל אחר.', rm='איך זה נראה על הקיר', work='יצירה של אברהם גיא, מספר',
+ 'he': dict(nav=(('shop','ספרים'),('art','ציורים'),('author','על אברהם גיא'),('order','איך מזמינים')), skip='דילוג לתוכן', books='הספרים', w1='החנות של אברהם גיא: ספרים וציורים', w2='נובלות גרפיות וציורים בהשראת הזוהר, התלמוד והקבלה.', d1='ספרים', d2='ציורים', n1='{} ספרים, מ־₪{:,}', n2='{} ציורים, מ־₪{:,}', g1='לכל הספרים', g2='לכל הציורים', zp='התמונה הקודמת', znx='התמונה הבאה', art='הציורים', artp='הציורים של אברהם גיא שואבים השראה מהזוהר, מהגמרא ומהקבלה.', allart='עוד ציורים', pno='ציור', by1='אברהם גיא', soon='המחיר יתווסף בקרוב', order='להזמנת הציור', askp='שאלו על הציור', say='ההזמנה בהודעה באינסטגרם. כתבו בה את שם הציור.', cm='ס״מ', fp='מחיר', fs='גודל', fo='סדר', any='הכול', p1='עד ₪2,000', p3='מעל ₪3,000', s1='עד 60 ס״מ', s2='61–100 ס״מ', s3='מעל 1 מטר', o0='מומלצים', o1='מהזול ליקר', o2='מהיקר לזול', count='# ציורים', none='אין כרגע ציורים כאלה. נסו מחיר או גודל אחר.', rm='איך זה נראה על הקיר', work='יצירה של אברהם גיא, מספר',
    cards=(('sun','ציורים למכירה','התאהבתם בציור? כתבו לנו איזה, ונחזור אליכם עם הפרטים.','לפרטים על ציור'),('blue','תלמוד שבע הארצות','חוברת בת 44 עמודים. מסע מהמקורות ועד המפגש האישי שלכם, על פי הזוהר, ספר יצירה, הרמ״ק, האר״י ורבי נחמן.','אני רוצה חוברת'),('sun','חולצות וכיפות','חולצה או כיפה בהזמנה אישית. כתבו לנו מה תרצו.','להזמנה אישית')),
    ig='אינסטגרם', stmt='הצהרת נגישות', top='חזרה למעלה', by='האתר עוצב ונבנה על ידי', me='אביחי אהרוני', lang=('en','English'), menu='תפריט ראשי', sn='הוצאת המעבר'),
- 'en': dict(nav=(('shop','Books'),('art','Paintings'),('author','About Avraham Guy'),('order','How to order')), skip='Skip to content', zp='Previous image', znx='Next image', art='Paintings', artp='Avraham Guy’s paintings draw on the Zohar, the Gemara and Kabbalah.', allart='More paintings', pno='Painting', by1='Avraham Guy', soon='Price coming soon', order='Order this painting', askp='Ask about this painting', say='You order by Instagram message. Include the painting’s name.', cm='cm', fp='Price', fs='Size', fo='Sort by', any='All', p1='Up to ₪2,000', p3='Over ₪3,000', s1='Up to 60 cm', s2='61–100 cm', s3='Over 1 m', o0='Recommended', o1='Price: low to high', o2='Price: high to low', count='# paintings', none='No paintings like that right now. Try another price or size.', rm='See it on a wall', work='Work by Avraham Guy, number',
+ 'en': dict(nav=(('shop','Books'),('art','Paintings'),('author','About Avraham Guy'),('order','How to order')), skip='Skip to content', books='The books', w1='Avraham Guy’s shop: books and paintings', w2='Graphic novellas and paintings inspired by the Zohar, the Talmud and Kabbalah.', d1='Books', d2='Paintings', n1='{} books, from ₪{:,}', n2='{} paintings, from ₪{:,}', g1='See all the books', g2='See all the paintings', zp='Previous image', znx='Next image', art='Paintings', artp='Avraham Guy’s paintings draw on the Zohar, the Gemara and Kabbalah.', allart='More paintings', pno='Painting', by1='Avraham Guy', soon='Price coming soon', order='Order this painting', askp='Ask about this painting', say='You order by Instagram message. Include the painting’s name.', cm='cm', fp='Price', fs='Size', fo='Sort by', any='All', p1='Up to ₪2,000', p3='Over ₪3,000', s1='Up to 60 cm', s2='61–100 cm', s3='Over 1 m', o0='Recommended', o1='Price: low to high', o2='Price: high to low', count='# paintings', none='No paintings like that right now. Try another price or size.', rm='See it on a wall', work='Work by Avraham Guy, number',
    cards=(('sun','Paintings for sale','Fallen for a painting? Tell us which one and we’ll get back to you with the details.','Ask about a painting'),('blue','Study of the Seven Lands','A 44-page booklet. A journey from traditional sources to your own personal encounter, drawing on the Zohar, Sefer Yetzirah, the Ramak, the Ari and Rabbi Nachman.','Get the booklet'),('sun','Shirts and kippot','A shirt or a kippah, made to order. Tell us what you’d like.','Place a custom order')),
    ig='Instagram', stmt='Accessibility statement', top='Back to top', by='Site designed and built by', me='Avihay Aharony', lang=('he','עברית'), menu='Main menu', sn='HaMe’ever Publishing'),
 }
 CSS = """<style>
 #shop{padding-top:clamp(40px,5vw,72px)}
 #shop .lead{margin-top:22px;font-size:1.375rem}
-#shop h1{margin:0;font:900 clamp(3rem,8.4vw,7.25rem)/1.12 Dfus,Ruhl,serif}html[lang=en] #shop h1{font-size:clamp(2.75rem,7vw,6rem)}
+#shop .top{margin:0;font:900 clamp(3rem,8.4vw,7.25rem)/1.12 Dfus,Ruhl,serif}html[lang=en] #shop .top{font-size:clamp(2.75rem,7vw,6rem)}
 #shop .kind{font:900 clamp(1.875rem,4vw,3.25rem)/1.1 Dfus,Ruhl,serif;color:var(--red);margin-top:12px}
 .books{display:grid;gap:clamp(80px,9vw,130px);margin:64px 0 0;padding:0;list-style:none}
 .book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px clamp(32px,6vw,90px);align-items:center}
@@ -213,6 +213,15 @@ html.hc .last{background:#FFE14D;color:#000!important}html.plain .last{font-fami
 #zprev{grid-area:1/1}#znext{grid-area:1/3}#zoom.solo .go,#zoom.solo #zn{display:none}
 .zbar{grid-area:2/1/3/4;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:center}.zbar button{padding:0 28px}#zcap:empty{display:none}#zcap b{font:900 1.625rem/1.1 Dfus,Ruhl,serif;display:block}#zcap span{display:block}
 @media(max-width:700px){#zoom[open]{grid-template:minmax(0,1fr) auto auto/1fr 1fr}#zoom img{grid-area:1/1/2/3}#zprev{grid-area:3/1}#znext{grid-area:3/2}#zoom .go{width:100%}.zbar{grid-area:2/1/3/3}}
+/* הכניסה / the entrance */
+#home{padding-block:clamp(22px,3vw,44px) clamp(36px,4vw,60px)}#home h1{margin:0;font:900 clamp(2.5rem,6vw,4.75rem)/1.1 Dfus,Ruhl,serif}#home .who{font:900 clamp(1.375rem,2.8vw,2.125rem)/1.2 Dfus,Ruhl,serif;margin-top:6px}#home .what{font-size:1.1875rem;margin-top:6px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:clamp(18px,2.4vw,32px)}.door{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;box-shadow:0 8px 24px rgba(18,33,63,.2);transition:transform .2s}.door:hover{color:var(--ink);transform:translateY(-4px)}
+.door .pics{display:flex;justify-content:center;gap:4%;height:clamp(170px,23vw,300px);padding:22px 5% 0}.door img{width:auto;height:auto;max-height:100%;min-width:0;object-fit:contain;box-shadow:0 1px 2px rgba(18,33,63,.35),0 10px 18px rgba(18,33,63,.3)}
+.bk .pics{align-items:flex-end;background:#6CC4E0 url(img/tzfat.jpg) 50% 0/cover;border-bottom:14px solid #17457C}.bk img{max-width:27%}.pt .pics{align-items:center;background:#ECEBE6;padding-bottom:22px;border-bottom:14px solid #D9D7CF}.pt img:nth-child(1){max-width:42%}.pt img:nth-child(2){max-width:19%}.pt img:nth-child(3){max-width:28%}
+.say{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 16px;padding:18px 22px 20px}.say b{font:900 clamp(1.75rem,3vw,2.5rem)/1.1 Dfus,Ruhl,serif}.say span{grid-row:2;font-size:1.125rem}.say i{grid-area:1/2/3/3;font-style:normal}.door:hover .btn{background:var(--red)}
+@media(max-width:700px){#home{padding-block:16px 32px}.doors{grid-template-columns:1fr;gap:16px;margin-top:16px}.door .pics{height:118px;padding-top:10px;border-bottom-width:8px}.pt .pics{padding-bottom:10px}.say{padding-block:10px 12px;padding-inline:14px 54px;column-gap:8px}.say span{font-size:1rem}.say .btn{padding:8px 12px;min-height:48px;font-size:1.0625rem}#home .what{font-size:1.0625rem}}
+@media(prefers-reduced-motion:reduce){.door{transition:none}}
+html.hc :is(.door,#zoom.shop){background:#000;color:#fff}html.hc .door{outline:2px solid #fff}html.hc #zoom.shop button{color:#fff;border-color:#fff}html.hc #zoom.shop button:hover{background:#fff;color:#000}
 /* דף ציור / painting page */
 #zoom.shop{background:#FBFAF7}#zoom.shop[open]{color:var(--ink);grid-template:minmax(0,1fr)/64px minmax(0,1fr) 64px minmax(300px,360px);padding:28px 24px;gap:20px}
 #zoom.shop img{padding:12px;filter:drop-shadow(0 10px 14px rgba(18,33,63,.3))}#zoom.shop button{border-color:var(--ink);color:var(--ink)}#zoom.shop button:hover{background:var(--ink);color:#fff}
@@ -235,7 +244,7 @@ html:not(.js) .pager,html:not(.js) .back{display:none}
 .grid .cat b{font:900 1.625rem/1.12 Dfus,Ruhl,serif;margin-top:20px;text-wrap:balance}
 .grid .cat i{font:900 1.875rem/1 Dfus,Ruhl,serif;font-variant-numeric:lining-nums;color:var(--red);margin-top:auto;padding-top:10px}
 .grid .cat .tag{top:16px;inset-inline-start:-6px}
-.grid:not(.one) :is(.books,.back,.pager){display:none}.grid.one :is(.cat,#shop h1,#shop .lead){display:none}
+.grid:not(.one) :is(.books,.back,.pager){display:none}.grid.one :is(.cat,#shop .top,#shop .lead){display:none}
 .grid.one .books{margin-top:44px}.grid.one #shop{padding-top:34px}
 html:not(.js) .books{display:grid!important}
 .shelf .cat{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding-top:24px}
@@ -250,7 +259,7 @@ html:not(.js) .books{display:grid!important}
 .shelf .cat a[aria-current] i{background:var(--red);color:#fff}
 .shelf .cat .tag{bottom:120px;inset-inline-start:0}
 .shelf .back{display:none}.shelf .books{margin-top:44px;scroll-margin-top:96px}
-.shelf #shop h1{font-size:clamp(3rem,7vw,5.5rem)}.shelf #shop .kind{font-size:clamp(1.75rem,3.4vw,2.5rem);margin-top:6px}.shelf #shop .lead{margin-top:10px}
+.shelf #shop .top{font-size:clamp(3rem,7vw,5.5rem)}.shelf #shop .kind{font-size:clamp(1.75rem,3.4vw,2.5rem);margin-top:6px}.shelf #shop .lead{margin-top:10px}
 @media(max-width:900px){.grid .cat{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}.grid .cat b{font-size:1.3125rem;margin-top:14px}.grid .cat i{font-size:1.5rem}
 .shelf .cat{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}.shelf .cat li{padding:0 6px 104px}.shelf .cat img{max-height:158px}.shelf .cat li::after{bottom:78px;height:28px}.shelf .cat i{bottom:71px;font-size:1.125rem;padding:5px 9px 4px}.shelf .cat b{top:calc(100% - 64px);font-size:.9375rem}.shelf .cat .tag{bottom:114px;font-size:1.0625rem;padding:5px 8px 3px}.shelf .cat a[aria-current] img{transform:translateY(-10px) scale(1.04)}}
 @media(max-width:480px){.pager .btn{padding:10px 14px;font-size:1rem}}
@@ -326,6 +335,16 @@ def catalog(l, t):
         f, w, h = b['img']; tag = f'<span class="tag">{label(b, l, t)}</span>' if label(b, l, t) else ''
         li += f'<li><a href="#{b["id"]}">{tag}<img src="img/{f}?v=3" width="{w}" height="{h}" alt=""><b>{b[l][0]}</b><i>' + (f'₪{b["price"]}' if b['price'] else t['ask']) + '</i></a></li>\n'
     return f'<ul class="cat" aria-label="{t["all"]}">\n{li}</ul>'
+def welcome(l, t, m):
+    """The entrance: who this is, and one door to the books and one to the paintings. Counts and lowest prices follow the lists."""
+    covers = [next(b for b in BOOKS if b['id'] == i) for i in ('bereshit', 'tzinorot', 'talsam')]
+    bk = ''.join(f'<img src="img/{b["img"][0]}?v=2" width="{b["img"][1]}" height="{b["img"][2]}" alt="">' for b in covers)
+    pt = ''.join(f'<img src="img/art{n}.webp?v=3" width="{w}" height="{h}" alt="">' for k in ('20', '55', '12') for n, w, h in ART if n == k)
+    low = min(p for d in PAINT.values() for _, _, p in d['sizes'] if p)
+    door = lambda c, to, pics, name, n, go: f'<a class="door {c}" href="#{to}"><span class="pics">{pics}</span><span class="say"><b>{name}</b><span>{n}</span><i class="btn">{go}</i></span></a>'
+    return f'''<section id="home"><div class="in"><h1>{t["h"]}</h1><p class="who">{m["w1"]}</p><p class="what">{m["w2"]}</p>
+<div class="doors">{door("bk", "shop", bk, m["d1"], m["n1"].format(len(BOOKS), min(b["price"] for b in BOOKS if b["price"])), m["g1"])}{door("pt", "art", pt, m["d2"], m["n2"].format(len(ART), low), m["g2"])}</div></div></section>
+'''
 def one(pat, s):
     m = re.search(pat, s, re.S); assert m, pat; return m.group(0)
 def zoom(f, w, h, alt, t, lazy=' loading="lazy"', cap=''):
@@ -391,7 +410,7 @@ for l, t in TXT.items():
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="he" href="{SITE}"><link rel="alternate" hreflang="en" href="{SITE}en.html">
 <meta property="og:type" content="website"><meta property="og:title" content="{t["title"]}"><meta property="og:description" content="{t["desc"]}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="{m["sn"]}">
-<meta property="og:image" content="{SITE}img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{SITE}img/share2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icon-48.png"><link rel="apple-touch-icon" href="img/icon-180.png"><meta name="theme-color" content="#6CC4E0">
 {data(l, t)}<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebSite","name":m["sn"],"url":SITE},ensure_ascii=False)}</script>
 <script>document.documentElement.classList.add("js")</script>
@@ -402,7 +421,7 @@ for l, t in TXT.items():
 <header><a class="name" href="#main">{t["h"]}</a><nav id="nav" aria-label="{m["menu"]}">{nav}</nav><a class="lang" href="{t["other"]}" hreflang="{m["lang"][0]}" lang="{m["lang"][0]}">{m["lang"][1]}</a>
 <button id="burger" type="button" aria-label="תפריט / Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></header>
 <main id="main" tabindex="-1">
-{CSS}<section id="shop"><div class="in"><h1>{t["h"]}</h1><p class="kind">{t["kind"]}</p>
+{CSS}{welcome(l, t, m)}<section id="shop"><div class="in"><h2 class="top">{m["books"]}</h2><p class="kind">{t["kind"]}</p>
 {catalog(l, t)}
 <ul class="books">
 {chr(10).join(book(b, l, t, i) for i, b in enumerate(BOOKS))}
