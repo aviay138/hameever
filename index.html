@@ -97,8 +97,13 @@ html.hc .last{background:#FFE14D;color:#000!important}html.plain .last{font-fami
 .book button{display:block;border:0;padding:0;background:none;cursor:zoom-in;width:100%}
 .peek{margin-top:40px}.peek ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none}.peek img{aspect-ratio:3/4;object-fit:cover;box-shadow:0 4px 12px rgba(18,33,63,.25);transition:transform .2s}.peek button:hover img{transform:translateY(-4px)}
 #zoom{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#081022}
-#zoom img{position:absolute;inset:16px 16px 84px;width:calc(100% - 32px);height:calc(100% - 100px);object-fit:contain}
-#zoom button{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);min-height:52px;padding:0 28px;border:2px solid #fff;border-radius:4px;background:none;color:#fff;font:700 1.125rem Heebo,Arial,sans-serif;cursor:pointer}#zoom button:hover{background:#fff;color:#0D1830}
+#zoom[open]{display:grid;grid-template:minmax(0,1fr) auto/64px minmax(0,1fr) 64px;gap:12px;padding:16px 12px;color:#fff}
+#zoom img{grid-area:1/2;width:100%;height:100%;min-height:0;object-fit:contain}
+#zoom button{border:2px solid #fff;border-radius:4px;background:none;color:#fff;font:700 1.125rem Heebo,Arial,sans-serif;cursor:pointer;min-height:52px}#zoom button:hover{background:#fff;color:#0D1830}
+#zoom .go{width:52px;padding:0;align-self:center;justify-self:center;display:grid;place-items:center}#zoom .go svg{width:26px}[dir=ltr] #zoom .go svg{transform:scaleX(-1)}
+#zprev{grid-area:1/1}#znext{grid-area:1/3}#zoom.solo .go,#zoom.solo #zn{display:none}
+.zbar{grid-area:2/1/3/4;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:center}.zbar button{padding:0 28px}#zcap:empty{display:none}#zcap b{font:900 1.625rem/1.1 Dfus,Ruhl,serif;display:block}#zcap span{display:block}
+@media(max-width:700px){#zoom[open]{grid-template:minmax(0,1fr) auto auto/1fr 1fr}#zoom img{grid-area:1/1/2/3}#zprev{grid-area:3/1}#znext{grid-area:3/2}#zoom .go{width:100%}.zbar{grid-area:2/1/3/3}}
 /* כל הספרים / all books */
 .cat{margin:44px 0 0;padding:0;list-style:none;display:grid}
 .cat a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);height:100%}.cat a:hover{color:var(--ink)}
@@ -193,7 +198,7 @@ html:not(.js) .books{display:grid!important}
 <section id="author"><div class="in two" style="align-items:start"><h2>על אברהם גיא</h2><p>עושר הביטוי של האמנות הפלסטית והקולנוע הן תבנית נוף מולדתו של אברהם גיא, בסביבת אמנים ביפו בה גדל ובלימודיו בבית ספר אבני. בגיל 22 פילס את דרכו אל היהדות וגילה עולם הפוך. עולם מילולי, מצומצם בויזואליות ועשיר בתכניו המופשטים. לדבריו, תיקון העולם על פי הקבלה הוא חיבור העליונים עם התחתונים. בשנים האחרונות הוא רואה אתגר לבטא את פנימיות התכנים אותם הוא לומד בכלים החיצוניים אותם ספג מינקותו. מרחב הפעולה של אברהם גיא הוא עולם הקומיקס האוונגארדי, המדע הבדיוני והנובלה הגראפית האפילה של שני העשורים האחרונים – אל תוכו הוא יוצק תוכן מפתיע.</p></div></section>
 <section id="order" class="how t" style="--tear:url(img/tear-paper.svg)"><div class="in two"><h2>איך מזמינים?</h2><p style="font-size:1.25rem">לוחצים על ״להזמנת הספר״ ושולחים הודעה עם שם הספר. חוזרים אליכם לתאם תשלום ומשלוח.</p></div></section>
 </main>
-<dialog id="zoom"><img src="img/book-esther.webp?v=2" alt=""><button type="button">סגירה</button></dialog>
+<dialog id="zoom"><img src="img/book-esther.webp?v=2" alt=""><button type="button" class="go" id="zprev" aria-label="התמונה הקודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 3l9 9-9 9"/></svg></button><button type="button" class="go" id="znext" aria-label="התמונה הבאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M16 3l-9 9 9 9"/></svg></button><div class="zbar"><div id="zcap" aria-live="polite"></div><span id="zn" dir="ltr"></span><button type="button" id="zx">סגירה</button></div></dialog>
 <footer><span>הוצאת הַמֶּעֵבֵר</span><a href="https://www.instagram.com/avrahamguy.art/">אינסטגרם</a><button type="button" id="stmt">הצהרת נגישות</button><a href="#main">חזרה למעלה</a><p>האתר עוצב ונבנה על ידי <a href="https://avihaydigital.com/">אביחי אהרוני</a></p></footer>
 <style>
 footer button{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;padding:0;cursor:pointer}
@@ -229,8 +234,17 @@ html.hc :is(.scrap,.disc),html.hc .t::before,html.hc .b::after{display:none}html
 const $=i=>document.getElementById(i), root=document.documentElement;
 $('more').onclick=()=>{$('wall').classList.add('all');$('more').remove()};
 /* הגדלת תמונה / enlarge */
-document.querySelectorAll('.z').forEach(b=>b.onclick=()=>{const i=b.querySelector('img'),o=$('zoom').querySelector('img');o.src=i.src;o.alt=i.alt;$('zoom').showModal()});
-$('zoom').onclick=()=>$('zoom').close();
+const zd=$('zoom'),zi=zd.querySelector('img');let zs=[],za=0,zx=null;
+function show(n){za=(n+zs.length)%zs.length;const i=zs[za].querySelector('img');zi.src=i.src;zi.alt=i.alt;
+  $('zcap').innerHTML=zs[za].dataset.cap||'';$('zn').textContent=(za+1)+' / '+zs.length;
+  [1,-1].forEach(d=>{new Image().src=zs[(za+d+zs.length)%zs.length].querySelector('img').src})}
+document.querySelectorAll('.z').forEach(b=>b.onclick=()=>{zs=[...b.closest('.wall,.book').querySelectorAll('.z')];zd.classList.toggle('solo',zs.length<2);show(zs.indexOf(b));zd.showModal()});
+const fwd=root.dir==='rtl'?-1:1;
+$('znext').onclick=()=>show(za+1);$('zprev').onclick=()=>show(za-1);$('zx').onclick=()=>zd.close();
+zd.onclick=e=>{if(e.target===zd)zd.close()};
+zd.onkeydown=e=>{const d={ArrowRight:fwd,ArrowLeft:-fwd}[e.key];if(d){e.preventDefault();show(za+d)}};
+zd.addEventListener('touchstart',e=>{zx=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+zd.addEventListener('touchend',e=>{if(!zx)return;const t=e.changedTouches[0],x=t.clientX-zx[0],y=t.clientY-zx[1];zx=null;if(zs.length>1&&Math.abs(x)>50&&Math.abs(x)>1.5*Math.abs(y))show(za+(x<0?fwd:-fwd))});
 /* בחירת ספר / choosing a book */
 const books=[...document.querySelectorAll('.book')],cat=document.querySelector('.cat');let from=0;
 function pick(first){
