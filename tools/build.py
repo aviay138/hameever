@@ -27,6 +27,7 @@ PAINT = {
  '25': dict(he='סוד המזוזה', en='The Secret of the Mezuzah', sizes=[('רוחב 30 ס״מ, גובה 50 ס״מ', '30 cm wide, 50 cm high', 1000)]),
  '19': dict(he='תפילה במפעל', en='Prayer in the Factory', sizes=[('רוחב 50 ס״מ, גובה 50 ס״מ', '50 cm wide, 50 cm high', 2000)]),
  '15': dict(he='סגולה נגד פגעים', en='A Charm Against Harm', sizes=[('רוחב 80 ס״מ, גובה 80 ס״מ', '80 cm wide, 80 cm high', 1500)]),
+ '27': dict(he='תיבת בראשית', en='The Word Bereshit', sizes=[('רוחב 30 ס״מ, גובה 50 ס״מ', '30 cm wide, 50 cm high', 1000)]),
 }
 MEDIUM = {'he': 'אקריליק על קנבס', 'en': 'Acrylic on canvas'}   # shown under every painting
 NOT_PAINTING = {'01'}   # a collage of photos, not a painting
