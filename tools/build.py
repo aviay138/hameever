@@ -397,7 +397,7 @@ def painting(n, i, w, h, l, t, m):
     cap += (f'<span class="zp">₪{price:,}</span>' if price else f'<span class="zq">{m["soon"]}</span>') + f'<a class="btn" href="{ORDER}">{m["order"] if price else m["askp"]}</a><small>{m["say"]}</small>' + (f'<small>{m["est"]}</small>' if d.get('est') else '')
     btn = zoom(f'art{n}.webp', w, h, f'{name}, {m["by1"]}', t, cap=cap)
     if size: btn = btn.replace('class="z"', f'class="z" data-w="{size[0]}"', 1)
-    line = f'<p>{size[0]}×{size[1]} {m["cm"]}</p>' if size else ''
+    line = f'<p><bdi dir="ltr">{size[0]}×{size[1]}</bdi> {m["cm"]}</p>' if size else ''
     pp = f'<p class="pp">₪{price:,}</p>' if price else f'<p class="pp ask">{m["soon"]}</p>'
     return f'<li data-p="{price or ""}" data-m="{max(size) if size else ""}">{btn}<h3>{name}</h3>{line}{pp}</li>'
 def pick(i, name, opts): return f'<label>{name}<select id="{i}">' + ''.join(f'<option value="{v}">{x}</option>' for v, x in opts) + '</select></label>'
