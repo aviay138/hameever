@@ -1,4 +1,4 @@
-"""Builds index.html (Hebrew) and en.html (English) of HaMe'ever Publishing. Run: python3 tools/build.py
+"""Builds index.html (Hebrew) and en.html (English) of Avraham Guy Art, books and paintings. Run: python3 tools/build.py
 Add a book: put its photo in img/, add an entry to BOOKS. price in shekels, last=True shows "last copies"."""
 import re, pathlib, json, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -45,8 +45,8 @@ BOOKS = [
                ('book-esther-2.webp', 790, 978, 'עמוד עם פסוקי המגילה ושני ציורי ארמונות', 'A page of verses with two palace paintings'),
                ('book-esther-3.webp', 1077, 1400, 'כפולת עמודים עם כתב המגילה וציורים בתחתית', 'A spread of the scroll text with paintings below'),
                ('book-esther-4.webp', 1240, 1230, 'כפולת ציורים על עמודים מלאים', 'A spread of full-page paintings')],
-         he=('מגילת הצינורות', 'ספר מגילת אסתר עם ציורים של אברהם גיא', 'הוצאת הַמֶּעֵבֵר'),
-         en=('The Scroll of Pipes', 'The Book of Esther with paintings by Avraham Guy (Megillat HaTzinorot)', 'HaMe’ever Publishing')),
+         he=('מגילת הצינורות', 'ספר מגילת אסתר עם ציורים של אברהם גיא', ''),
+         en=('The Scroll of Pipes', 'The Book of Esther with paintings by Avraham Guy (Megillat HaTzinorot)', '')),
     dict(id='bereshit', price=200, img=('book-bereshit.webp', 1153, 1500),
          more=[('book-bereshit-1.webp', 1017, 1400, 'בני ציה יושבים ליד אגם, בין עצים מפותלים', 'People of Tziah by a lake, among twisted trees'),
                ('book-bereshit-2.webp', 1000, 1400, 'חומות וכיפות של ירושלים, ודמות קטנה מאירה למרגלותיהן', 'The walls and domes of Jerusalem, with a small glowing figure below'),
@@ -77,10 +77,10 @@ BOOKS = [
                ('book-metzoraim-5.webp', 969, 1400, 'גרגרת, שד מארץ גיא', 'Gargeret, a demon from the land of Gei'),
                ('book-metzoraim-6.webp', 946, 1400, 'צללית של יצור מתחת לכתב יד אדום', 'The shadow of a creature below red handwriting'),
                ('book-metzoraim-7.webp', 992, 1400, 'גב הספר', 'The back cover')],
-         he=('מעשה המצורעים', 'מעשה המצורעים מעיר סרוניא: נובלה גרפית, מעשה מופלא מספר הזוהר', 'הוצאת הַמֶּעֵבֵר'),
-         en=('The Tale of the Lepers', 'The lepers from the city of Sarunia: a graphic novella, a wondrous tale from the Zohar (Ma’aseh HaMetzoraim)', 'HaMe’ever Publishing'),
-         desc=dict(he='״רבי יצחק היה הולך לגינת ביתן של אביו. ראה אדם אחד שסר לצד הדרך לנוח מעט במשא הקשור על כתפיו.״ כך נפתח הסיפור, על פי זוהר תזריע, דף נ״א.</p><p class="desc">הספר הוא חלק מסדרת חוברות קומיקס של הוצאת הַמֶּעֵבֵר ״לכל מה שהוא מוזר מפחיד מעל הטבע המתוארים במקורותינו״.',
-                   en='“Rabbi Yitzchak was walking to his father’s estate. He saw a man who had turned aside from the road to rest a little with the load tied to his shoulders.” So the story opens, following Zohar Tazria, page 51.</p><p class="desc">The book is part of a comic book series from HaMe’ever Publishing, for everything strange, frightening and supernatural described in our sources.')),
+         he=('מעשה המצורעים', 'מעשה המצורעים מעיר סרוניא: נובלה גרפית, מעשה מופלא מספר הזוהר', ''),
+         en=('The Tale of the Lepers', 'The lepers from the city of Sarunia: a graphic novella, a wondrous tale from the Zohar (Ma’aseh HaMetzoraim)', ''),
+         desc=dict(he='״רבי יצחק היה הולך לגינת ביתן של אביו. ראה אדם אחד שסר לצד הדרך לנוח מעט במשא הקשור על כתפיו.״ כך נפתח הסיפור, על פי זוהר תזריע, דף נ״א.</p><p class="desc">הספר הוא חלק מסדרת חוברות קומיקס ״לכל מה שהוא מוזר מפחיד מעל הטבע המתוארים במקורותינו״.',
+                   en='“Rabbi Yitzchak was walking to his father’s estate. He saw a man who had turned aside from the road to rest a little with the load tied to his shoulders.” So the story opens, following Zohar Tazria, page 51.</p><p class="desc">The book is part of a comic book series for everything strange, frightening and supernatural described in our sources.')),
     dict(id='talsam', price=150, img=('book-talsam.webp', 1057, 1500),
          more=[('book-talsam-1.webp', 968, 1400, 'עמוד השער: טאלסאם, ספר החזיונות', 'The title page: Talsam, the Book of Visions'),
                ('book-talsam-2.webp', 910, 1350, 'פתיחת החלום: חלמתי חלום גדול ושכחתיו', 'The dream begins: “I dreamed a great dream and forgot it”'),
@@ -90,20 +90,20 @@ BOOKS = [
                ('book-talsam-6.webp', 920, 1400, 'הקרב עם המפלצת', 'The battle with the monster'),
                ('book-talsam-7.webp', 920, 1400, 'המפלצות באות לעזור זו לזו', 'The monsters come to help one another'),
                ('book-talsam-8.webp', 992, 1400, 'גב הספר', 'The back cover')],
-         he=('טאלסאם', 'נובלה גרפית של אברהם גיא, מבוססת על אחד החזיונות שראה רבי חיים ויטל זצ״ל בספרו ״ספר החזיונות״', 'הוצאת הַמֶּעֵבֵר'),
-         en=('Talsam', 'A graphic novella by Avraham Guy, based on one of the visions Rabbi Chaim Vital recorded in his Book of Visions (Sefer HaChezyonot)', 'HaMe’ever Publishing'),
+         he=('טאלסאם', 'נובלה גרפית של אברהם גיא, מבוססת על אחד החזיונות שראה רבי חיים ויטל זצ״ל בספרו ״ספר החזיונות״', ''),
+         en=('Talsam', 'A graphic novella by Avraham Guy, based on one of the visions Rabbi Chaim Vital recorded in his Book of Visions (Sefer HaChezyonot)', ''),
          desc=dict(he='חלום בלהות שחלם רבי חיים ויטל על אבן אחת שנהפכה למפלצת מצמררת שבאה להילחם איתו...</p><p class="desc">חלום זה משקף את מלחמות הס״מ וגונדא (פמליה) דיליה (שלו) יחד עם כוח הקדושה, שכל אחד מנסה להכניע את שכנגדו, וכמה חלומות מסוג זה מצויים בספר ״החזיונות״ של רבי חיים ויטל זצ״ל.</p><p class="desc">חזיון הטאלסאם נמצא בספר החזיונות, דף קס״ז, אות מ״ד.',
                    en='A nightmare dreamed by Rabbi Chaim Vital, about a stone that turned into a chilling monster and came to fight him...</p><p class="desc">The dream reflects the wars of Samael and his host with the power of holiness, each trying to subdue the other. Several dreams of this kind appear in Rabbi Chaim Vital’s Book of Visions.</p><p class="desc">The vision of the Talsam is found in the Book of Visions, page 167, section 44.')),
     dict(id='arka', price=150, img=('book-arka.webp', 1056, 1500),
          more=[('book-arka-1.webp', 953, 1400, 'האיש מתעורר בארץ ארקא, מוקף בדמויות שקוראות לו אבא', 'The man wakes in the land of Arka, surrounded by figures who call him father'),
                ('book-arka-2.webp', 944, 1400, 'האיש נמלט אל ההר', 'The man flees to the mountain'),
                ('book-arka-3.webp', 908, 1400, 'עמוד קומיקס: הגעת לארץ ארקא', 'A comic page: “You have reached the land of Arka”'),
-               ('book-arka-4.webp', 1150, 1100, 'עמוד מתוך החוברת: סדרת חוברות קומיקס של הוצאת הַמֶּעֵבֵר', 'A page from the book: the HaMe’ever comic book series'),
+               ('book-arka-4.webp', 1150, 1100, 'עמוד מתוך החוברת', 'A page from the book'),
                ('book-arka-5.webp', 981, 1400, 'גב החוברת', 'The back cover')],
-         he=('הנפילה לארץ ארקא', 'מעשיות משבע ארצות: חוברת קומיקס של אברהם גיא', 'הוצאת הַמֶּעֵבֵר, 2022'),
-         en=('The Fall to the Land of Arka', 'Tales from the Seven Lands: a comic book by Avraham Guy', 'HaMe’ever Publishing, 2022'),
-         desc=dict(he='מעשה באדם שנפל לארץ ארקא ועובר שם הרפתקה.</p><p class="desc"><b>ספר בהמשכים, חלק ראשון.</b> חכו לחלק השני, עובדים עליו עכשיו.</p><p class="desc">״הַמֶּעֵבֵר היא הוצאה לאור של קומיקס, שאוב כל כולו מעולם המדרשים, התלמוד וספר הזוהר.״',
-                   en='The story of a man who fell to the land of Arka, and the adventure he goes through there.</p><p class="desc"><b>A continuing story, part one.</b> Part two is in the works.</p><p class="desc">“HaMe’ever is a publisher of comics drawn entirely from the world of the Midrash, the Talmud and the Zohar.”')),
+         he=('הנפילה לארץ ארקא', 'מעשיות משבע ארצות: חוברת קומיקס של אברהם גיא', '2022'),
+         en=('The Fall to the Land of Arka', 'Tales from the Seven Lands: a comic book by Avraham Guy', '2022'),
+         desc=dict(he='מעשה באדם שנפל לארץ ארקא ועובר שם הרפתקה.</p><p class="desc"><b>ספר בהמשכים, חלק ראשון.</b> חכו לחלק השני, עובדים עליו עכשיו.',
+                   en='The story of a man who fell to the land of Arka, and the adventure he goes through there.</p><p class="desc"><b>A continuing story, part one.</b> Part two is in the works.')),
     dict(id='raba', price=100, img=('book-raba.webp', 1048, 1500),
          more=[('book-raba-1.webp', 912, 1400, 'רבה בר בר חנה רואה צפרדע גדולה כמו כרך של שישים בתים', 'Rabbah bar bar Hana sees a frog as big as a town of sixty houses'),
                ('book-raba-2.webp', 965, 1400, 'הצפרדע הענקית בתוך העיר', 'The giant frog in the city'),
@@ -111,8 +111,8 @@ BOOKS = [
                ('book-raba-4.webp', 884, 1400, 'בא תנין ובלע לאותו צפרדע', 'A crocodile came and swallowed the frog'),
                ('book-raba-5.webp', 951, 1400, 'אסטרונאוט עם ציצית בחלל, ודברי רב פפא בר שמואל', 'An astronaut wearing tzitzit in space, with the words of Rav Pappa bar Shmuel'),
                ('book-raba-6.webp', 996, 1400, 'גב הספר', 'The back cover')],
-         he=('מעשה מרבה בר בר חנה', 'אגדות חז״ל בקומיקס של אברהם גיא', 'הוצאת הַמֶּעֵבֵר'),
-         en=('The Tale of Rabbah bar bar Hana', 'Legends of the Sages in a comic book by Avraham Guy', 'HaMe’ever Publishing'),
+         he=('מעשה מרבה בר בר חנה', 'אגדות חז״ל בקומיקס של אברהם גיא', ''),
+         en=('The Tale of Rabbah bar bar Hana', 'Legends of the Sages in a comic book by Avraham Guy', ''),
          desc=dict(he='אגדות מופלאות משנים קדמוניות.</p><p class="desc">״שלא כשאר האגדות הרבות הקדמוניות שונים הם אגדות של רבה בר בר חנה במוזרותם, ועל כן הציתו את סקרנותם של רבים וגם מבין אומות העולם.״</p><p class="desc"><b>מתוך גב הספר</b>',
                    en='Wondrous legends from ancient times.</p><p class="desc">“Unlike the many other ancient legends, those of Rabbah bar bar Hana stand apart in their strangeness, and so they have sparked the curiosity of many, among the nations of the world as well.”</p><p class="desc"><b>From the back cover (translated)</b>')),
     dict(id='rashbi', price=150, img=('book-rashbi.webp', 1182, 1500),
@@ -124,8 +124,8 @@ BOOKS = [
                ('book-rashbi-6.webp', 930, 1220, 'רבי פנחס יוצא לחפש את רשב״י וחוצה את הכינרת', 'Rabbi Pinchas sets out to find Rashbi and crosses the Kinneret'),
                ('book-rashbi-7.webp', 930, 1180, 'לימוד בספר, עם דברי הזוהר על אילן החיים', 'Studying a book, with words of the Zohar on the Tree of Life'),
                ('book-rashbi-8.webp', 1127, 1400, 'גב הספר', 'The back cover')],
-         he=('מעשה מרבי שמעון במערה', 'נובלה גרפית של אברהם גיא על רבי שמעון בר יוחאי', 'הוצאת הַמֶּעֵבֵר'),
-         en=('The Tale of Rabbi Shimon in the Cave', 'A graphic novella by Avraham Guy about Rabbi Shimon bar Yochai', 'HaMe’ever Publishing'),
+         he=('מעשה מרבי שמעון במערה', 'נובלה גרפית של אברהם גיא על רבי שמעון בר יוחאי', ''),
+         en=('The Tale of Rabbi Shimon in the Cave', 'A graphic novella by Avraham Guy about Rabbi Shimon bar Yochai', ''),
          desc=dict(he='סיפורו של רבי שמעון בר יוחאי במערה, שמורכב מכמה סיפורים יחד, מספר הזוהר ומהתלמוד.</p><p class="desc">״נובלה גראפית על ימיו של התנא רבי שמעון בר יוחאי זיע״א במערה, במחבואו מהשלטונות הרומיים. הסיפור התלמודי מסתעף לכיוונים בלתי צפויים, ומתוך העלילה אנו מציצים אל מחוזות המיסתורין של היהדות, בערש היוולדו של ספר הזוהר.״</p><p class="desc"><b>מתוך גב הספר</b>',
                    en='The story of Rabbi Shimon bar Yochai in the cave, woven from several stories in the Zohar and the Talmud.</p><p class="desc">“A graphic novella about the days of the sage Rabbi Shimon bar Yochai in the cave, in hiding from the Roman authorities. The Talmudic story branches in unexpected directions, and through the plot we glimpse the mystical realms of Judaism, at the cradle of the Zohar.”</p><p class="desc"><b>From the back cover (translated)</b>')),
     dict(id='mazik', price=100, img=('book-mazik.webp', 1057, 1500),
@@ -135,8 +135,8 @@ BOOKS = [
                ('book-mazik-4.webp', 910, 1290, 'דמות בגלימה הולכת ברחוב העיר', 'A cloaked figure walking down a city street'),
                ('book-mazik-5.webp', 987, 1400, 'המזיק בעל שבע הגולגולות', 'The demon with seven skulls'),
                ('book-mazik-6.webp', 983, 1400, 'רב אחא מתפלל, וראשי המזיק נופלים', 'Rav Acha prays, and the demon’s heads fall')],
-         he=('מעשה המזיק ששכן בבית מדרשו של אביי', 'חוברת מצוירת על פי מסכת קידושין, דף כ״ט ע״ב', 'כתב וצייר: אברהם גיא · הוצאת הַמֶּעֵבֵר, 2024'),
-         en=('The Demon in Abaye’s Study Hall', 'An illustrated book based on the Talmud, tractate Kiddushin 29b', 'Written and drawn by Avraham Guy · HaMe’ever Publishing, 2024'),
+         he=('מעשה המזיק ששכן בבית מדרשו של אביי', 'חוברת מצוירת על פי מסכת קידושין, דף כ״ט ע״ב', 'כתב וצייר: אברהם גיא · 2024'),
+         en=('The Demon in Abaye’s Study Hall', 'An illustrated book based on the Talmud, tractate Kiddushin 29b', 'Written and drawn by Avraham Guy · 2024'),
          desc=dict(he='סיפור תלמודי על מלחמתו של אחד החכמים עם שד בעל שבעה ראשים.</p><p class="desc">״מסופר על נס שקרה לו לרב אחא בר יעקב כששלח את בנו רב יעקב ללמוד אצל חכם אביי. לאחר שהבן לא סיפק את רצון אביו הלך רב אחא ללמוד במקומו.״</p><p class="desc"><b>מתוך פתיחת הסיפור</b>',
                    en='A Talmudic story of one sage’s battle with a seven-headed demon.</p><p class="desc">“It is told of a miracle that happened to Rav Acha bar Yaakov when he sent his son, Rav Yaakov, to study with the sage Abaye. When the son did not satisfy his father, Rav Acha went to study in his place.”</p><p class="desc"><b>From the opening of the story (translated)</b>')),
     dict(id='tzelem', price=200, last=True, img=('book-tzelem.webp', 1039, 1500),
@@ -169,26 +169,26 @@ BOOKS = [
                ('book-haggadah-5.webp', 931, 1400, 'ארבעת הבנים, כנגד ארבע הכוסות וארבעת העולמות', 'The Four Sons, set against the four cups and the four worlds'),
                ('book-haggadah-6.webp', 880, 1330, 'ברוך שומר הבטחתו לישראל', 'Baruch Shomer Havtachato'),
                ('book-haggadah-7.webp', 920, 1390, 'והיא שעמדה לאבותינו ולנו', 'Vehi She’amda')],
-         he=('הגדה של פסח', 'מצוירת כולה בעיפרון על ידי אברהם גיא, עם פרשנות קבלית', 'הוצאת הַמֶּעֵבֵר'),
-         en=('Passover Haggadah', 'Drawn entirely in pencil by Avraham Guy, with Kabbalistic commentary', 'HaMe’ever Publishing'),
+         he=('הגדה של פסח', 'מצוירת כולה בעיפרון על ידי אברהם גיא, עם פרשנות קבלית', ''),
+         en=('Passover Haggadah', 'Drawn entirely in pencil by Avraham Guy, with Kabbalistic commentary', ''),
          desc=dict(he='הפרשנות מפי המקובל רבי יעקב קאפיל ליפשיץ ז״ל ממעזיריטש, מחבר הספר ״שערי גן עדן״.',
                    en='The commentary is by the Kabbalist Rabbi Yaakov Koppel Lifshitz of Mezeritch, author of Sha’arei Gan Eden (The Gates of the Garden of Eden).')),
 ]
 TXT = {
- 'he': dict(out='index.html', other='en.html', title='הוצאת המעבר | ספרים וציורים', h='הוצאת הַמֶּעֵבֵר', kind='נובלות גרפיות',
+ 'he': dict(out='index.html', other='en.html', title='אברהם גיא ארט | ספרים וציורים', h='אברהם גיא ארט', kind='נובלות גרפיות',
     desc='החנות של אברהם גיא: נובלות גרפיות וציורים בהשראת הזוהר, התלמוד והקבלה. כל הספרים, הציורים והמחירים.',
     buy='להזמנת הספר', last='עותקים אחרונים', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', inside='הצצה פנימה', about='על אברהם גיא', bio='עושר הביטוי של האמנות הפלסטית והקולנוע הן תבנית נוף מולדתו של אברהם גיא, בסביבת אמנים ביפו בה גדל ובלימודיו בבית ספר אבני. בגיל 22 פילס את דרכו אל היהדות וגילה עולם הפוך. עולם מילולי, מצומצם בויזואליות ועשיר בתכניו המופשטים. לדבריו, תיקון העולם על פי הקבלה הוא חיבור העליונים עם התחתונים. בשנים האחרונות הוא רואה אתגר לבטא את פנימיות התכנים אותם הוא לומד בכלים החיצוניים אותם ספג מינקותו. מרחב הפעולה של אברהם גיא הוא עולם הקומיקס האוונגארדי, המדע הבדיוני והנובלה הגראפית האפילה של שני העשורים האחרונים – אל תוכו הוא יוצק תוכן מפתיע.', zoom='הגדלה', close='סגירה', how='איך מזמינים?', back='לכל הספרים', prev='הספר הקודם', next='הספר הבא', all='כל הספרים', steps='לוחצים על כפתור ההזמנה ליד הספר או הציור ושולחים לנו הודעה עם השם שלו. חוזרים אליכם לתאם תשלום ומשלוח.', cover='כריכת הספר'),
- 'en': dict(out='en.html', other='index.html', title='HaMe’ever Publishing | Books and paintings', h='HaMe’ever Publishing', kind='Graphic novellas',
+ 'en': dict(out='en.html', other='index.html', title='Avraham Guy Art | Books and paintings', h='Avraham Guy Art', kind='Graphic novellas',
     desc='Avraham Guy’s shop: graphic novellas and paintings inspired by the Zohar, the Talmud and Kabbalah. All the books, paintings and prices.',
     buy='Order this book', last='Last copies', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About Avraham Guy', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', back='All books', prev='Previous book', next='Next book', all='All books', steps='Tap the order button by a book or a painting and send us a message with its name. We’ll get back to you to arrange payment and shipping.', cover='Cover of'),
 }
 MORE = {
- 'he': dict(nav=(('shop','ספרים'),('art','ציורים'),('author','על אברהם גיא'),('order','איך מזמינים')), skip='דילוג לתוכן', books='הספרים', w1='החנות של אברהם גיא: ספרים וציורים', w2='נובלות גרפיות וציורים בהשראת הזוהר, התלמוד והקבלה.', d1='ספרים', d2='ציורים', n1='{} ספרים, מ־₪{:,}', n2='{} ציורים, מ־₪{:,}', g1='לכל הספרים', g2='לכל הציורים', zp='התמונה הקודמת', znx='התמונה הבאה', art='הציורים', artp='הציורים של אברהם גיא שואבים השראה מהזוהר, מהגמרא ומהקבלה.', allart='עוד ציורים', pno='ציור', by1='אברהם גיא', soon='המחיר יתווסף בקרוב', order='להזמנת הציור', askp='שאלו על הציור', say='ההזמנה בהודעה באינסטגרם. כתבו בה את שם הציור.', cm='ס״מ', fp='מחיר', fs='גודל', fo='סדר', any='הכול', p1='עד ₪2,000', p3='מעל ₪3,000', s1='עד 60 ס״מ', s2='61–100 ס״מ', s3='מעל 1 מטר', o0='מומלצים', o1='מהזול ליקר', o2='מהיקר לזול', count='# ציורים', none='אין כרגע ציורים כאלה. נסו מחיר או גודל אחר.', rm='איך זה נראה על הקיר', work='יצירה של אברהם גיא, מספר',
+ 'he': dict(nav=(('shop','ספרים'),('art','ציורים'),('author','על אברהם גיא'),('order','איך מזמינים')), skip='דילוג לתוכן', books='הספרים', w1='ספרים וציורים', d1='ספרים', d2='ציורים', n1='{} ספרים, מ־₪{:,}', n2='{} ציורים, מ־₪{:,}', g1='לכל הספרים', g2='לכל הציורים', zp='התמונה הקודמת', znx='התמונה הבאה', art='הציורים', artp='הציורים של אברהם גיא שואבים השראה מהזוהר, מהגמרא ומהקבלה.', allart='עוד ציורים', pno='ציור', by1='אברהם גיא', soon='המחיר יתווסף בקרוב', order='להזמנת הציור', askp='שאלו על הציור', say='ההזמנה בהודעה באינסטגרם. כתבו בה את שם הציור.', cm='ס״מ', fp='מחיר', fs='גודל', fo='סדר', any='הכול', p1='עד ₪2,000', p3='מעל ₪3,000', s1='עד 60 ס״מ', s2='61–100 ס״מ', s3='מעל 1 מטר', o0='מומלצים', o1='מהזול ליקר', o2='מהיקר לזול', count='# ציורים', none='אין כרגע ציורים כאלה. נסו מחיר או גודל אחר.', rm='איך זה נראה על הקיר', work='יצירה של אברהם גיא, מספר',
    cards=(('sun','ציורים למכירה','התאהבתם בציור? כתבו לנו איזה, ונחזור אליכם עם הפרטים.','לפרטים על ציור'),('blue','תלמוד שבע הארצות','חוברת בת 44 עמודים. מסע מהמקורות ועד המפגש האישי שלכם, על פי הזוהר, ספר יצירה, הרמ״ק, האר״י ורבי נחמן.','אני רוצה חוברת'),('sun','חולצות וכיפות','חולצה או כיפה בהזמנה אישית. כתבו לנו מה תרצו.','להזמנה אישית')),
-   ig='אינסטגרם', stmt='הצהרת נגישות', top='חזרה למעלה', by='האתר עוצב ונבנה על ידי', me='אביחי אהרוני', lang=('en','English'), menu='תפריט ראשי', sn='הוצאת המעבר'),
- 'en': dict(nav=(('shop','Books'),('art','Paintings'),('author','About Avraham Guy'),('order','How to order')), skip='Skip to content', books='The books', w1='Avraham Guy’s shop: books and paintings', w2='Graphic novellas and paintings inspired by the Zohar, the Talmud and Kabbalah.', d1='Books', d2='Paintings', n1='{} books, from ₪{:,}', n2='{} paintings, from ₪{:,}', g1='See all the books', g2='See all the paintings', zp='Previous image', znx='Next image', art='Paintings', artp='Avraham Guy’s paintings draw on the Zohar, the Gemara and Kabbalah.', allart='More paintings', pno='Painting', by1='Avraham Guy', soon='Price coming soon', order='Order this painting', askp='Ask about this painting', say='You order by Instagram message. Include the painting’s name.', cm='cm', fp='Price', fs='Size', fo='Sort by', any='All', p1='Up to ₪2,000', p3='Over ₪3,000', s1='Up to 60 cm', s2='61–100 cm', s3='Over 1 m', o0='Recommended', o1='Price: low to high', o2='Price: high to low', count='# paintings', none='No paintings like that right now. Try another price or size.', rm='See it on a wall', work='Work by Avraham Guy, number',
+   ig='אינסטגרם', stmt='הצהרת נגישות', top='חזרה למעלה', by='האתר עוצב ונבנה על ידי', me='אביחי אהרוני', lang=('en','English'), menu='תפריט ראשי', sn='אברהם גיא ארט'),
+ 'en': dict(nav=(('shop','Books'),('art','Paintings'),('author','About Avraham Guy'),('order','How to order')), skip='Skip to content', books='The books', w1='Books and paintings', d1='Books', d2='Paintings', n1='{} books, from ₪{:,}', n2='{} paintings, from ₪{:,}', g1='See all the books', g2='See all the paintings', zp='Previous image', znx='Next image', art='Paintings', artp='Avraham Guy’s paintings draw on the Zohar, the Gemara and Kabbalah.', allart='More paintings', pno='Painting', by1='Avraham Guy', soon='Price coming soon', order='Order this painting', askp='Ask about this painting', say='You order by Instagram message. Include the painting’s name.', cm='cm', fp='Price', fs='Size', fo='Sort by', any='All', p1='Up to ₪2,000', p3='Over ₪3,000', s1='Up to 60 cm', s2='61–100 cm', s3='Over 1 m', o0='Recommended', o1='Price: low to high', o2='Price: high to low', count='# paintings', none='No paintings like that right now. Try another price or size.', rm='See it on a wall', work='Work by Avraham Guy, number',
    cards=(('sun','Paintings for sale','Fallen for a painting? Tell us which one and we’ll get back to you with the details.','Ask about a painting'),('blue','Study of the Seven Lands','A 44-page booklet. A journey from traditional sources to your own personal encounter, drawing on the Zohar, Sefer Yetzirah, the Ramak, the Ari and Rabbi Nachman.','Get the booklet'),('sun','Shirts and kippot','A shirt or a kippah, made to order. Tell us what you’d like.','Place a custom order')),
-   ig='Instagram', stmt='Accessibility statement', top='Back to top', by='Site designed and built by', me='Avihay Aharony', lang=('he','עברית'), menu='Main menu', sn='HaMe’ever Publishing'),
+   ig='Instagram', stmt='Accessibility statement', top='Back to top', by='Site designed and built by', me='Avihay Aharony', lang=('he','עברית'), menu='Main menu', sn='Avraham Guy Art'),
 }
 CSS = """<style>
 #shop{padding-top:clamp(40px,5vw,72px)}
@@ -214,12 +214,12 @@ html.hc .last{background:#FFE14D;color:#000!important}html.plain .last{font-fami
 .zbar{grid-area:2/1/3/4;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:center}.zbar button{padding:0 28px}#zcap:empty{display:none}#zcap b{font:900 1.625rem/1.1 Dfus,Ruhl,serif;display:block}#zcap span{display:block}
 @media(max-width:700px){#zoom[open]{grid-template:minmax(0,1fr) auto auto/1fr 1fr}#zoom img{grid-area:1/1/2/3}#zprev{grid-area:3/1}#znext{grid-area:3/2}#zoom .go{width:100%}.zbar{grid-area:2/1/3/3}}
 /* הכניסה / the entrance */
-#home{padding-block:clamp(22px,3vw,44px) clamp(36px,4vw,60px)}#home h1{margin:0;font:900 clamp(2.5rem,6vw,4.75rem)/1.1 Dfus,Ruhl,serif}#home .who{font:900 clamp(1.375rem,2.8vw,2.125rem)/1.2 Dfus,Ruhl,serif;margin-top:6px}#home .what{font-size:1.1875rem;margin-top:6px}
+#home{padding-block:clamp(22px,3vw,44px) clamp(36px,4vw,60px)}#home h1{margin:0;font:900 clamp(2.5rem,6vw,4.75rem)/1.1 Dfus,Ruhl,serif}#home .who{font:900 clamp(1.375rem,2.8vw,2.125rem)/1.2 Dfus,Ruhl,serif;margin-top:6px}
 .doors{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:clamp(18px,2.4vw,32px)}.door{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;box-shadow:0 8px 24px rgba(18,33,63,.2);transition:transform .2s}.door:hover{color:var(--ink);transform:translateY(-4px)}
 .door .pics{display:flex;justify-content:center;gap:4%;height:clamp(170px,23vw,300px);padding:22px 5% 0}.door img{width:auto;height:auto;max-height:100%;min-width:0;object-fit:contain;box-shadow:0 1px 2px rgba(18,33,63,.35),0 10px 18px rgba(18,33,63,.3)}
 .bk .pics{align-items:flex-end;background:#6CC4E0 url(img/tzfat.jpg) 50% 0/cover;border-bottom:14px solid #17457C}.bk img{max-width:27%}.pt .pics{align-items:center;background:#ECEBE6;padding-bottom:22px;border-bottom:14px solid #D9D7CF}.pt img:nth-child(1){max-width:42%}.pt img:nth-child(2){max-width:19%}.pt img:nth-child(3){max-width:28%}
 .say{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 16px;padding:18px 22px 20px}.say b{font:900 clamp(1.75rem,3vw,2.5rem)/1.1 Dfus,Ruhl,serif}.say span{grid-row:2;font-size:1.125rem}.say i{grid-area:1/2/3/3;font-style:normal}.door:hover .btn{background:var(--red)}
-@media(max-width:700px){#home{padding-block:16px 32px}.doors{grid-template-columns:1fr;gap:16px;margin-top:16px}.door .pics{height:118px;padding-top:10px;border-bottom-width:8px}.pt .pics{padding-bottom:10px}.say{padding-block:10px 12px;padding-inline:14px 54px;column-gap:8px}.say span{font-size:1rem}.say .btn{padding:8px 12px;min-height:48px;font-size:1.0625rem}#home .what{font-size:1.0625rem}}
+@media(max-width:700px){#home{padding-block:16px 32px}.doors{grid-template-columns:1fr;gap:16px;margin-top:16px}.door .pics{height:118px;padding-top:10px;border-bottom-width:8px}.pt .pics{padding-bottom:10px}.say{padding-block:10px 12px;padding-inline:14px 54px;column-gap:8px}.say span{font-size:1rem}.say .btn{padding:8px 12px;min-height:48px;font-size:1.0625rem}}
 @media(prefers-reduced-motion:reduce){.door{transition:none}}
 html.hc :is(.door,#zoom.shop){background:#000;color:#fff}html.hc .door{outline:2px solid #fff}html.hc #zoom.shop button{color:#fff;border-color:#fff}html.hc #zoom.shop button:hover{background:#fff;color:#000}
 /* דף ציור / painting page */
@@ -342,7 +342,7 @@ def welcome(l, t, m):
     pt = ''.join(f'<img src="img/art{n}.webp?v=3" width="{w}" height="{h}" alt="">' for k in ('20', '55', '12') for n, w, h in ART if n == k)
     low = min(p for d in PAINT.values() for _, _, p in d['sizes'] if p)
     door = lambda c, to, pics, name, n, go: f'<a class="door {c}" href="#{to}"><span class="pics">{pics}</span><span class="say"><b>{name}</b><span>{n}</span><i class="btn">{go}</i></span></a>'
-    return f'''<section id="home"><div class="in"><h1>{t["h"]}</h1><p class="who">{m["w1"]}</p><p class="what">{m["w2"]}</p>
+    return f'''<section id="home"><div class="in"><h1>{t["h"]}</h1><p class="who">{m["w1"]}</p>
 <div class="doors">{door("bk", "shop", bk, m["d1"], m["n1"].format(len(BOOKS), min(b["price"] for b in BOOKS if b["price"])), m["g1"])}{door("pt", "art", pt, m["d2"], m["n2"].format(len(ART), low), m["g2"])}</div></div></section>
 '''
 def one(pat, s):
@@ -405,12 +405,12 @@ for l, t in TXT.items():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{t["title"]}{' | אברהם גיא' if l == 'he' else ' | Avraham Guy'}</title>
+<title>{t["title"]}</title>
 <meta name="description" content="{t["desc"]}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="he" href="{SITE}"><link rel="alternate" hreflang="en" href="{SITE}en.html">
 <meta property="og:type" content="website"><meta property="og:title" content="{t["title"]}"><meta property="og:description" content="{t["desc"]}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="{m["sn"]}">
-<meta property="og:image" content="{SITE}img/share2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{SITE}img/share3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icon-48.png"><link rel="apple-touch-icon" href="img/icon-180.png"><meta name="theme-color" content="#6CC4E0">
 {data(l, t)}<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebSite","name":m["sn"],"url":SITE},ensure_ascii=False)}</script>
 <script>document.documentElement.classList.add("js")</script>
