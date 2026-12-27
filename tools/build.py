@@ -15,7 +15,10 @@ PAINT = {
  '09': dict(he='הגבהת התורה', en='Raising the Torah', sizes=[('רוחב 80 ס״מ, גובה 60 ס״מ', '80 cm wide, 60 cm high', 3000)]),
  '20': dict(he='קריעת ים סוף', en='The Splitting of the Sea', sizes=[('רוחב 2 מטר, גובה 1.20 מטר', '2 m wide, 1.20 m high', 5000)]),
  '10': dict(he='כותל מערבי', en='The Western Wall', sizes=[('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 3000)]),
+ '28': dict(he='תפילה בציבור', en='Praying Together', sizes=[('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 3000)]),
 }
+MEDIUM = {'he': 'אקריליק על קנבס', 'en': 'Acrylic on canvas'}   # shown under every painting
+NOT_PAINTING = {'01'}   # a collage of photos, not a painting
 BOOKS = [
     dict(id='tzinorot', price=200, img=('book-esther.webp', 815, 1490),
          more=[('book-esther-1.webp', 933, 1400, 'הפתיחה: ויהי בימי אחשורוש, מעל ארמון של צינורות', 'The opening page, above a palace of pipes'),
@@ -280,9 +283,10 @@ def zoom(f, w, h, alt, t, lazy=' loading="lazy"', cap=''):
     return f'<button type="button" class="z"{cap and f' data-cap="{html.escape(cap)}"'} aria-label="{t["zoom"]}: {alt}"><img src="img/{f}?v=2" width="{w}" height="{h}"{lazy} alt="{alt}"></button>'
 def painting(n, i, w, h, l, t, m):
     d = PAINT.get(n); alt = f'{m["work"]} {i}'
-    if not d: return zoom(f'art{n}.webp', w, h, alt, t)
+    med = '' if n in NOT_PAINTING else f'<span>{MEDIUM[l]}</span>'
+    if not d: return zoom(f'art{n}.webp', w, h, alt, t, cap=med)
     rows = ''.join(f'<span>{he if l == "he" else en}' + (f': ₪{p:,}' if p else '') + '</span>' for he, en, p in d.get('sizes', []))
-    return zoom(f'art{n}.webp', w, h, html.escape(d[l]) + (', אברהם גיא' if l == 'he' else ', Avraham Guy'), t, cap=f'<b>{html.escape(d[l])}</b>{rows}')
+    return zoom(f'art{n}.webp', w, h, html.escape(d[l]) + (', אברהם גיא' if l == 'he' else ', Avraham Guy'), t, cap=f'<b>{html.escape(d[l])}</b>{med}{rows}')
 def peek(b, l, t):
     if not b.get('more'): return ''
     lis = ''.join('<li>'+zoom(f, w, h, he if l == 'he' else en, t)+'</li>' for f, w, h, he, en in b['more'])
