@@ -10,6 +10,7 @@ ART = [["12", 1113, 773], ["30", 1330, 780], ["09", 1157, 773], ["20", 842, 511]
 # Painting details by photo number. sizes: (text, price in shekels or None). A painting without an entry shows only its number.
 # '12': dict(he='שם', en='Name', sizes=[('50×70 ס״מ', '50×70 cm', 1000)]),
 PAINT = {
+ '12': dict(he='חכמי בגדד', en='The Sages of Baghdad', sizes=[('ציור פסיכדלי', 'Psychedelic painting', None), ('1.80 מטר', '1.80 m', 4000)]),
 }
 BOOKS = [
     dict(id='tzinorot', price=200, img=('book-esther.webp', 815, 1490),
