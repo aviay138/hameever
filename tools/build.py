@@ -6,8 +6,9 @@ SITE = 'https://hameever.avihaydigital.com/'
 IG = 'https://www.instagram.com/avrahamguy.art/'
 ORDER = 'https://ig.me/m/avrahamguy.art'   # where the order buttons lead
 LAYOUT = 'shelf'
-ART = [["12", 1113, 773], ["30", 1330, 780], ["09", 1157, 773], ["20", 842, 511], ["10", 1143, 772], ["28", 1199, 869], ["16", 1160, 773], ["06", 551, 517], ["17", 1169, 773], ["02", 1170, 585], ["18", 1153, 773], ["08", 1060, 773], ["26", 792, 991], ["13", 1118, 773], ["25", 607, 991], ["19", 786, 773], ["15", 772, 773], ["27", 693, 991], ["07", 1058, 774], ["14", 548, 771], ["21", 522, 773], ["64", 1400, 700], ["05", 677, 991], ["03", 392, 438], ["04", 424, 490], ["31", 1400, 917], ["32", 1400, 1027], ["33", 1400, 1027], ["34", 1400, 878], ["35", 1400, 964], ["36", 1400, 784], ["37", 1165, 1400], ["38", 1400, 1058], ["40", 814, 1400], ["41", 826, 1400], ["42", 1088, 1400], ["43", 1399, 1400], ["45", 977, 1400], ["46", 1400, 928], ["47", 1400, 930], ["48", 919, 1400], ["49", 1400, 968], ["50", 1400, 976], ["51", 1400, 890], ["52", 996, 1400], ["53", 937, 1400], ["54", 1400, 1395], ["55", 1049, 1400], ["56", 1400, 872], ["57", 1013, 1400], ["58", 428, 1400], ["59", 1012, 1400], ["60", 1399, 1400], ["61", 1400, 1385], ["62", 1400, 996], ["63", 1062, 1400]]
+ART = [["12", 1113, 773], ["30", 1330, 780], ["09", 1157, 773], ["20", 842, 511], ["10", 1143, 772], ["28", 1199, 869], ["16", 1160, 773], ["06", 551, 517], ["17", 1169, 773], ["02", 1170, 585], ["18", 1153, 773], ["08", 1060, 773], ["26", 792, 991], ["13", 1118, 773], ["25", 607, 991], ["19", 786, 773], ["15", 772, 773], ["27", 693, 991], ["07", 1058, 774], ["14", 548, 771], ["21", 522, 773], ["64", 1400, 700], ["05", 677, 991], ["03", 700, 800], ["04", 424, 490], ["31", 1400, 917], ["32", 1400, 1027], ["33", 1400, 1027], ["34", 1400, 878], ["35", 1400, 964], ["36", 1400, 784], ["37", 1165, 1400], ["38", 1400, 1058], ["40", 814, 1400], ["41", 826, 1400], ["42", 1088, 1400], ["43", 1399, 1400], ["45", 977, 1400], ["46", 1400, 928], ["47", 1400, 930], ["48", 919, 1400], ["49", 1400, 968], ["50", 1400, 976], ["51", 1400, 890], ["52", 996, 1400], ["53", 937, 1400], ["54", 1400, 1395], ["55", 1049, 1400], ["56", 1400, 872], ["57", 1013, 1400], ["58", 428, 1400], ["59", 1012, 1400], ["60", 1399, 1400], ["61", 1400, 1385], ["62", 1400, 996], ["63", 1062, 1400]]
 # Painting details by photo number. sizes: (text, price in shekels or None). A painting without an entry shows only its number.
+# In the shop each painting is a card (name, size, price) with filters; a size also gives the to-scale wall view.
 # '12': dict(he='שם', en='Name', sizes=[('50×70 ס״מ', '50×70 cm', 1000)]),
 PAINT = {
  '12': dict(he='חכמי בגדד', en='The Sages of Baghdad', sizes=[('פסיכדלי', 'Psychedelic', None), ('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 4000)]),
@@ -182,10 +183,10 @@ TXT = {
     buy='Order this book', last='Last copies', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About Avraham Guy', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', back='All books', prev='Previous book', next='Next book', all='All books', steps='Tap “Order this book” and send a message with its name. We’ll get back to you to arrange payment and shipping.', cover='Cover of'),
 }
 MORE = {
- 'he': dict(nav=(('shop','ספרים'),('art','ציורים'),('author','על אברהם גיא'),('order','איך מזמינים')), skip='דילוג לתוכן', zp='התמונה הקודמת', znx='התמונה הבאה', art='הציורים', artp='הציורים של אברהם גיא שואבים השראה מהזוהר, מהגמרא ומהקבלה.', allart=f'לכל {len(ART)} היצירות', work='יצירה של אברהם גיא, מספר',
+ 'he': dict(nav=(('shop','ספרים'),('art','ציורים'),('author','על אברהם גיא'),('order','איך מזמינים')), skip='דילוג לתוכן', zp='התמונה הקודמת', znx='התמונה הבאה', art='הציורים', artp='הציורים של אברהם גיא שואבים השראה מהזוהר, מהגמרא ומהקבלה.', allart='עוד ציורים', pno='ציור', by1='אברהם גיא', soon='המחיר יתווסף בקרוב', order='להזמנת הציור', askp='שאלו על הציור', say='ההזמנה בהודעה באינסטגרם. כתבו בה את שם הציור.', cm='ס״מ', fp='מחיר', fs='גודל', fo='סדר', any='הכול', p1='עד ₪2,000', p3='מעל ₪3,000', s1='עד 60 ס״מ', s2='61–100 ס״מ', s3='מעל 1 מטר', o0='מומלצים', o1='מהזול ליקר', o2='מהיקר לזול', count='# ציורים', none='אין כרגע ציורים כאלה. נסו מחיר או גודל אחר.', rm='איך זה נראה על הקיר', work='יצירה של אברהם גיא, מספר',
    cards=(('sun','ציורים למכירה','התאהבתם בציור? כתבו לנו איזה, ונחזור אליכם עם הפרטים.','לפרטים על ציור'),('blue','תלמוד שבע הארצות','חוברת בת 44 עמודים. מסע מהמקורות ועד המפגש האישי שלכם, על פי הזוהר, ספר יצירה, הרמ״ק, האר״י ורבי נחמן.','אני רוצה חוברת'),('paper','חולצות וכיפות','חולצה או כיפה בהזמנה אישית. כתבו לנו מה תרצו.','להזמנה אישית')),
    ig='אינסטגרם', stmt='הצהרת נגישות', top='חזרה למעלה', by='האתר עוצב ונבנה על ידי', me='אביחי אהרוני', lang=('en','English'), menu='תפריט ראשי', sn='הוצאת המעבר'),
- 'en': dict(nav=(('shop','Books'),('art','Paintings'),('author','About Avraham Guy'),('order','How to order')), skip='Skip to content', zp='Previous image', znx='Next image', art='Paintings', artp='Avraham Guy’s paintings draw on the Zohar, the Gemara and Kabbalah.', allart=f'See all {len(ART)} works', work='Work by Avraham Guy, number',
+ 'en': dict(nav=(('shop','Books'),('art','Paintings'),('author','About Avraham Guy'),('order','How to order')), skip='Skip to content', zp='Previous image', znx='Next image', art='Paintings', artp='Avraham Guy’s paintings draw on the Zohar, the Gemara and Kabbalah.', allart='More paintings', pno='Painting', by1='Avraham Guy', soon='Price coming soon', order='Order this painting', askp='Ask about this painting', say='You order by Instagram message. Include the painting’s name.', cm='cm', fp='Price', fs='Size', fo='Sort by', any='All', p1='Up to ₪2,000', p3='Over ₪3,000', s1='Up to 60 cm', s2='61–100 cm', s3='Over 1 m', o0='Recommended', o1='Price: low to high', o2='Price: high to low', count='# paintings', none='No paintings like that right now. Try another price or size.', rm='See it on a wall', work='Work by Avraham Guy, number',
    cards=(('sun','Paintings for sale','Fallen for a painting? Tell us which one and we’ll get back to you with the details.','Ask about a painting'),('blue','Study of the Seven Lands','A 44-page booklet. A journey from traditional sources to your own personal encounter, drawing on the Zohar, Sefer Yetzirah, the Ramak, the Ari and Rabbi Nachman.','Get the booklet'),('paper','Shirts and kippot','A shirt or a kippah, made to order. Tell us what you’d like.','Place a custom order')),
    ig='Instagram', stmt='Accessibility statement', top='Back to top', by='Site designed and built by', me='Avihay Aharony', lang=('he','עברית'), menu='Main menu', sn='HaMe’ever Publishing'),
 }
@@ -212,6 +213,13 @@ html.hc .last{background:#FFE14D;color:#000!important}html.plain .last{font-fami
 #zprev{grid-area:1/1}#znext{grid-area:1/3}#zoom.solo .go,#zoom.solo #zn{display:none}
 .zbar{grid-area:2/1/3/4;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:center}.zbar button{padding:0 28px}#zcap:empty{display:none}#zcap b{font:900 1.625rem/1.1 Dfus,Ruhl,serif;display:block}#zcap span{display:block}
 @media(max-width:700px){#zoom[open]{grid-template:minmax(0,1fr) auto auto/1fr 1fr}#zoom img{grid-area:1/1/2/3}#zprev{grid-area:3/1}#znext{grid-area:3/2}#zoom .go{width:100%}.zbar{grid-area:2/1/3/3}}
+/* דף ציור / painting page */
+#zoom.shop{background:#FBFAF7}#zoom.shop[open]{color:var(--ink);grid-template:minmax(0,1fr)/64px minmax(0,1fr) 64px minmax(300px,360px);padding:28px 24px;gap:20px}
+#zoom.shop img{padding:12px;filter:drop-shadow(0 10px 14px rgba(18,33,63,.3))}#zoom.shop button{border-color:var(--ink);color:var(--ink)}#zoom.shop button:hover{background:var(--ink);color:#fff}
+#zoom.shop .zbar{grid-area:1/4/2/5;flex-direction:column;align-items:stretch;justify-content:center;gap:16px;overflow:auto}#zoom.shop #zcap b{font-size:2.25rem;margin-bottom:12px}#zoom.shop #zcap span{font-size:1.125rem}#zoom.shop #zcap .zp{font:900 2.5rem/1 Dfus,Ruhl,serif;margin:20px 0}#zoom.shop #zcap .zq{font-size:1.25rem;margin:18px 0}#zoom.shop #zcap small{display:block;font-size:1rem;margin-top:10px}#zoom.shop #zcap .btn{display:flex}#zoom.shop #zn{text-align:center}
+#zr,#zroom{display:none}#zoom.shop.dim #zr{display:block}#zoom.room>img{visibility:hidden}
+#zoom.room #zroom{display:block;grid-area:1/2;position:relative;overflow:hidden;background:linear-gradient(#EDEBE4 0 84%,#B99D7C 84%)}#zoom.shop #zroom img{position:absolute;padding:0;height:auto;min-height:0;filter:none;box-shadow:0 2px 3px rgba(0,0,0,.4),0 14px 22px rgba(0,0,0,.28)}#zroom svg{position:absolute}
+@media(max-width:900px){#zoom.shop[open]{grid-template:minmax(0,1fr) auto auto/1fr 1fr;padding:12px 16px;gap:10px}#zoom.shop>img,#zoom.room #zroom{grid-area:1/1/2/3}#zoom.shop .zbar{grid-area:2/1/3/3;gap:8px;max-height:56dvh}#zoom.shop #zcap b{font-size:1.625rem;margin-bottom:4px}#zoom.shop #zcap .zp{font-size:1.75rem;margin:8px 0}#zoom.shop #zcap .zq{margin:8px 0}#zoom.shop #zprev{grid-area:3/1}#zoom.shop #znext{grid-area:3/2}}
 /* כל הספרים / all books */
 .cat{margin:44px 0 0;padding:0;list-style:none;display:grid}
 .cat a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);height:100%}.cat a:hover{color:var(--ink)}
@@ -254,17 +262,39 @@ html:not(.js) .books{display:grid!important}
 .shelf .cat li::after{background:linear-gradient(#fff 0 9px,#12477A 9px)}
 .book{background:#fff;padding:clamp(22px,4vw,56px);box-shadow:0 14px 34px rgba(18,33,63,.2)}.pager{border:0;margin-top:26px;padding-top:0}.pager .btn{background:#fff}.pager .btn:hover{background:var(--ink)}
 .btn.line:hover{background:var(--ink)}
-#art{background:#0D1830;color:#fff}.wall{columns:3;column-gap:18px;margin-top:44px}.wall button{display:block;width:100%;padding:0;border:0;background:none;margin:0 0 18px;cursor:zoom-in;break-inside:avoid}.wall:not(.all) button:nth-child(n+10){display:none}
-@media(max-width:700px){.wall{columns:2;column-gap:10px}.wall button{margin-bottom:10px}body{padding-bottom:0}#a11y{bottom:18px}}
+#art{background:#FBFAF7;color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end;margin-top:36px;padding:18px 0;border-block:1px solid #C9CCD3}.tools label{display:grid;gap:4px;font-size:1rem;font-weight:700}
+.tools select{font:1.0625rem Heebo,Arial,sans-serif;min-height:48px;min-width:170px;padding:0 12px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}#pn{margin:0;margin-inline-start:auto;align-self:center}
+.wall{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 36px}.wall[hidden],.wall li[hidden],#more[hidden],#none[hidden]{display:none}
+.wall .z{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1;padding:9%;border:0;background:#ECEBE6;cursor:pointer}.wall .z img{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 1px 2px rgba(18,33,63,.35),0 12px 22px rgba(18,33,63,.28);transition:transform .25s}.wall .z:hover img{transform:scale(1.025)}
+.wall h3{font:900 1.5rem/1.2 Dfus,Ruhl,serif;margin:16px 0 2px}.wall p{margin:0;font-size:1.0625rem}.wall .pp{font-weight:700;font-size:1.25rem;margin-top:4px}.wall .ask{font-size:1.0625rem;font-weight:400}
+#more{margin-top:44px;border:0;font:700 1.125rem Heebo,Arial,sans-serif;cursor:pointer}#none{margin:36px 0 0;font-size:1.25rem}
+@media(prefers-reduced-motion:reduce){.wall .z img{transition:none}}
+@media(max-width:700px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}.wall .z{padding:7%}.wall h3{font-size:1.25rem;margin-top:10px}.tools label{flex:1 1 40%}.tools select{min-width:0;width:100%}body{padding-bottom:0}#a11y{bottom:18px}}
 .extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:28px;margin-top:56px}.extra>div{clip-path:var(--jag);padding:42px 36px;display:flex;flex-direction:column;align-items:start;gap:14px;color:var(--ink)}.extra .btn{margin-top:auto}
 </style>
 """
 ZOOM = """/* הגדלת תמונה / enlarge */
+/* חנות הציורים / painting shop: filter, sort, load more */
+const all=[...document.querySelectorAll('#wall li')],STEP=12;let hits=all,upto=STEP;
+function shelf(){const [a,b]=$('fp').value.split('-').map(Number),[c,d]=$('fs').value.split('-').map(Number),o=$('fo').value;
+  hits=all.filter(l=>{const p=+l.dataset.p,m=+l.dataset.m;return(!b||(p&&p>a&&p<=b))&&(!d||(m&&m>c&&m<=d))});
+  if(o)hits=[...hits].sort((x,y)=>(+x.dataset.p||9e9*(+o))*(+o)-(+y.dataset.p||9e9*(+o))*(+o));
+  all.forEach(l=>l.hidden=true);hits.forEach((l,i)=>{l.hidden=i>=upto;$('wall').append(l)});
+  $('more').hidden=hits.length<=upto;$('none').hidden=hits.length>0;$('pn').textContent=$('pn').dataset.t.replace('#',hits.length)}
+['fp','fs','fo'].forEach(i=>$(i).onchange=()=>{upto=STEP;shelf()});
+$('more').onclick=()=>{const n=upto;upto+=STEP;shelf();hits[n].querySelector('.z').focus({preventScroll:true})};shelf();
+/* הציור על הקיר, לפי הגודל / the painting on a wall, to scale (cm) */
+function room(on){$('zoom').classList.toggle('room',on);$('zr').setAttribute('aria-pressed',on);hang()}
+function hang(){const z=$('zoom');if(!z.classList.contains('room'))return;const R=$('zroom'),W=R.clientWidth,H=R.clientHeight,b=zs[za],k=Math.min(W/330,H/275),i=R.querySelector('img'),v=R.querySelector('svg'),w=b.dataset.w*k,t=b.querySelector('img'),h=w*t.height/t.width;
+  i.src=t.src;i.style.width=w+'px';i.style.left=(W-w)/2+'px';i.style.top=H*.9-(108*k)-h+'px';
+  v.style.width=210*k+'px';v.style.left=(W-210*k)/2+'px';v.style.top=H*.9-84*k+'px'}
+$('zr').onclick=()=>room(!$('zoom').classList.contains('room'));addEventListener('resize',()=>$('zoom').open&&hang());
 const zd=$('zoom'),zi=zd.querySelector('img');let zs=[],za=0,zx=null;
 function show(n){za=(n+zs.length)%zs.length;const i=zs[za].querySelector('img');zi.src=i.src;zi.alt=i.alt;
-  $('zcap').innerHTML=zs[za].dataset.cap||'';$('zn').textContent=(za+1)+' / '+zs.length;
+  $('zcap').innerHTML=zs[za].dataset.cap||'';zd.classList.toggle('dim',!!zs[za].dataset.w);if(!zs[za].dataset.w)room(false);else hang();$('zn').textContent=(za+1)+' / '+zs.length;
   [1,-1].forEach(d=>{new Image().src=zs[(za+d+zs.length)%zs.length].querySelector('img').src})}
-document.querySelectorAll('.z').forEach(b=>b.onclick=()=>{zs=[...b.closest('.wall,.book').querySelectorAll('.z')];zd.classList.toggle('solo',zs.length<2);show(zs.indexOf(b));zd.showModal()});
+document.querySelectorAll('.z').forEach(b=>b.onclick=()=>{const shop=b.closest('.wall');zs=shop?hits.map(l=>l.querySelector('.z')):[...b.closest('.book').querySelectorAll('.z')];zd.classList.toggle('shop',!!shop);room(false);zd.classList.toggle('solo',zs.length<2);zd.showModal();show(zs.indexOf(b))});
 const fwd=root.dir==='rtl'?-1:1;
 $('znext').onclick=()=>show(za+1);$('zprev').onclick=()=>show(za-1);$('zx').onclick=()=>zd.close();
 zd.onclick=e=>{if(e.target===zd)zd.close()};
@@ -276,7 +306,7 @@ PICK = """/* בחירת ספר / choosing a book */
 const books=[...document.querySelectorAll('.book')],cat=document.querySelector('.cat');let from=0;
 function pick(first){
   const grid=root.classList.contains('grid');let i=books.findIndex(b=>b.id===location.hash.slice(1));const asked=i>=0;
-  if(!asked&&!grid)i=0;
+  if(!asked&&!grid){if(!first)return;i=0}
   if(asked&&grid&&!root.classList.contains('one'))from=scrollY;
   root.classList.toggle('one',grid&&asked);
   books.forEach((b,n)=>b.classList.toggle('on',n===i));
@@ -294,18 +324,30 @@ def catalog(l, t):
     li = ''
     for b in BOOKS:
         f, w, h = b['img']; tag = f'<span class="tag">{label(b, l, t)}</span>' if label(b, l, t) else ''
-        li += f'<li><a href="#{b["id"]}">{tag}<img src="img/{f}?v=2" width="{w}" height="{h}" alt=""><b>{b[l][0]}</b><i>' + (f'₪{b["price"]}' if b['price'] else t['ask']) + '</i></a></li>\n'
+        li += f'<li><a href="#{b["id"]}">{tag}<img src="img/{f}?v=3" width="{w}" height="{h}" alt=""><b>{b[l][0]}</b><i>' + (f'₪{b["price"]}' if b['price'] else t['ask']) + '</i></a></li>\n'
     return f'<ul class="cat" aria-label="{t["all"]}">\n{li}</ul>'
 def one(pat, s):
     m = re.search(pat, s, re.S); assert m, pat; return m.group(0)
 def zoom(f, w, h, alt, t, lazy=' loading="lazy"', cap=''):
-    return f'<button type="button" class="z"{cap and f' data-cap="{html.escape(cap)}"'} aria-label="{t["zoom"]}: {alt}"><img src="img/{f}?v=2" width="{w}" height="{h}"{lazy} alt="{alt}"></button>'
+    return f'<button type="button" class="z"{cap and f' data-cap="{html.escape(cap)}"'} aria-label="{t["zoom"]}: {alt}"><img src="img/{f}?v=3" width="{w}" height="{h}"{lazy} alt="{alt}"></button>'
+def cm(en):
+    m = re.match(r'([\d.]+) (m|cm) wide, ([\d.]+) (m|cm) high', en)
+    return m and [round(float(m[a]) * (100 if m[a+1] == 'm' else 1)) for a in (1, 3)]
 def painting(n, i, w, h, l, t, m):
-    d = PAINT.get(n); alt = f'{m["work"]} {i}'
+    """One card in the shop, and in data-cap the text of its page. A painting without a price says so and leads to a question."""
+    d = PAINT.get(n, {}); name = html.escape(d[l]) if d else f'{m["pno"]} {i}'
+    rows = d.get('sizes', []); price = next((p for _, _, p in rows if p), None); size = next((cm(en) for _, en, _ in rows if cm(en)), None)
     med = '' if n in NO_MEDIUM else f'<span>{MEDIUM[l]}</span>'
-    if not d: return zoom(f'art{n}.webp', w, h, alt, t, cap=med)
-    rows = ''.join(f'<span>{he if l == "he" else en}' + (f': ₪{p:,}' if p else '') + '</span>' for he, en, p in d.get('sizes', []))
-    return zoom(f'art{n}.webp', w, h, html.escape(d[l]) + (', אברהם גיא' if l == 'he' else ', Avraham Guy'), t, cap=f'<b>{html.escape(d[l])}</b>{med}{rows}')
+    cap = f'<b>{name}</b><span>{m["by1"]}</span>{med}' + ''.join(f'<span>{he if l == "he" else en}</span>' for he, en, _ in rows)
+    cap += (f'<span class="zp">₪{price:,}</span>' if price else f'<span class="zq">{m["soon"]}</span>') + f'<a class="btn" href="{ORDER}">{m["order"] if price else m["askp"]}</a><small>{m["say"]}</small>'
+    btn = zoom(f'art{n}.webp', w, h, f'{name}, {m["by1"]}', t, cap=cap)
+    if size: btn = btn.replace('class="z"', f'class="z" data-w="{size[0]}"', 1)
+    line = f'<p>{size[0]}×{size[1]} {m["cm"]}</p>' if size else ''
+    pp = f'<p class="pp">₪{price:,}</p>' if price else f'<p class="pp ask">{m["soon"]}</p>'
+    return f'<li data-p="{price or ""}" data-m="{max(size) if size else ""}">{btn}<h3>{name}</h3>{line}{pp}</li>'
+def pick(i, name, opts): return f'<label>{name}<select id="{i}">' + ''.join(f'<option value="{v}">{x}</option>' for v, x in opts) + '</select></label>'
+def toolbar(m):
+    return '<div class="tools">' + pick('fp', m['fp'], (('', m['any']), ('0-2000', m['p1']), ('2000-3000', '₪2,001–₪3,000'), ('3000-999999', m['p3']))) + pick('fs', m['fs'], (('', m['any']), ('0-60', m['s1']), ('60-100', m['s2']), ('100-9999', m['s3']))) + pick('fo', m['fo'], (('', m['o0']), ('1', m['o1']), ('-1', m['o2']))) + f'<p id="pn" role="status" data-t="{m["count"]}"></p></div>'
 def peek(b, l, t):
     if not b.get('more'): return ''
     lis = ''.join('<li>'+zoom(f, w, h, he if l == 'he' else en, t)+'</li>' for f, w, h, he, en in b['more'])
@@ -338,7 +380,7 @@ for l, t in TXT.items():
     m = MORE[l]; url = SITE if l == 'he' else SITE+'en.html'
     nav = ''.join(f'<a href="#{i}">{x}</a>' for i, x in m['nav'])
     wall = ''.join(painting(n, i, w, h, l, t, m) for i, (n, w, h) in enumerate(ART, 1))
-    cards = ''.join(f'<div style="background:var(--{c})"><h3>{a}</h3><p>{p}</p><a class="btn" href="{ORDER}">{b}</a></div>' for c, a, p, b in m['cards'])
+    cards = ''.join(f'<div style="background:var(--{c})"><h3>{a}</h3><p>{p}</p><a class="btn" href="{ORDER}">{b}</a></div>' for c, a, p, b in m['cards'][1:])
     page = f'''<!DOCTYPE html>
 <html class="{LAYOUT}" lang="{l}" dir="{'rtl' if l == 'he' else 'ltr'}">
 <head>
@@ -367,18 +409,17 @@ for l, t in TXT.items():
 </ul>
 <div class="pager"><a class="btn line" id="prev" href="#">{t["prev"]}</a><a class="btn line" id="next" href="#">{t["next"]}</a></div></div></section>
 <section id="art"><div class="in"><div class="two" style="align-items:end"><h2>{m["art"]}</h2><p style="font-size:1.25rem">{m["artp"]}</p></div>
-<div class="wall" id="wall">{wall}</div><button class="btn" id="more" type="button" style="background:var(--sun);color:var(--ink);border:0;font:700 1.125rem Heebo,Arial,sans-serif;cursor:pointer">{m["allart"]}</button>
+{toolbar(m)}<ul class="wall" id="wall">{wall}</ul><p id="none" hidden>{m["none"]}</p><button class="btn" id="more" type="button">{m["allart"]}</button>
 <div class="extra">{cards}</div></div></section>
 <section id="author"><div class="in two" style="align-items:start"><h2>{t["about"]}</h2><p>{t["bio"]}</p></div></section>
 <section id="order" class="how t" style="--tear:url(img/tear-paper.svg)"><div class="in two"><h2>{t["how"]}</h2><p style="font-size:1.25rem">{t["steps"]}</p></div></section>
 </main>
-<dialog id="zoom"><img src="img/{BOOKS[0]['img'][0]}?v=2" alt=""><button type="button" class="go" id="zprev" aria-label="{m["zp"]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 3l9 9-9 9"/></svg></button><button type="button" class="go" id="znext" aria-label="{m["znx"]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M16 3l-9 9 9 9"/></svg></button><div class="zbar"><div id="zcap" aria-live="polite"></div><span id="zn" dir="ltr"></span><button type="button" id="zx">{t["close"]}</button></div></dialog>
+<dialog id="zoom"><img src="img/{BOOKS[0]['img'][0]}?v=2" alt=""><button type="button" class="go" id="zprev" aria-label="{m["zp"]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 3l9 9-9 9"/></svg></button><button type="button" class="go" id="znext" aria-label="{m["znx"]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M16 3l-9 9 9 9"/></svg></button><div id="zroom" aria-hidden="true"><svg viewBox="0 0 210 84" aria-hidden="true"><path d="M20 76h6v8h-6zM184 76h6v8h-6z" fill="#4A3524"/><rect x="14" y="4" width="182" height="56" rx="9" fill="#5B7183"/><path d="M105 8v44" stroke="#49606F" stroke-width="1.5"/><rect x="18" y="40" width="86" height="22" rx="6" fill="#6C8496"/><rect x="106" y="40" width="86" height="22" rx="6" fill="#6C8496"/><rect x="12" y="58" width="186" height="20" rx="5" fill="#526878"/><rect x="0" y="26" width="24" height="52" rx="9" fill="#637B8D"/><rect x="186" y="26" width="24" height="52" rx="9" fill="#637B8D"/></svg><img src="img/{BOOKS[0]['img'][0]}?v=2" alt=""></div><div class="zbar"><div id="zcap" aria-live="polite"></div><span id="zn" dir="ltr"></span><button type="button" id="zr" aria-pressed="false">{m["rm"]}</button><button type="button" id="zx">{t["close"]}</button></div></dialog>
 <footer><span>{t["h"]}</span><a href="{IG}">{m["ig"]}</a><button type="button" id="stmt">{m["stmt"]}</button><a href="#main">{m["top"]}</a><p>{m["by"]} <a href="https://avihaydigital.com/">{m["me"]}</a></p></footer>
 {R(f"panel-{l}.html").replace("{IG}", IG)}
 <script>
 {{
 const $=i=>document.getElementById(i), root=document.documentElement;
-$('more').onclick=()=>{{$('wall').classList.add('all');$('more').remove()}};
 {ZOOM}{PICK}{R("menu.js")}}}
 </script>
 </body>
