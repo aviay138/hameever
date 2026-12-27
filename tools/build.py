@@ -16,7 +16,7 @@ PAINT = {
  '20': dict(he='קריעת ים סוף', en='The Splitting of the Sea', sizes=[('רוחב 2 מטר, גובה 1.20 מטר', '2 m wide, 1.20 m high', 5000)]),
  '10': dict(he='כותל מערבי', en='The Western Wall', sizes=[('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 3000)]),
  '28': dict(he='תפילה בציבור', en='Praying Together', sizes=[('רוחב 1 מטר, גובה 80 ס״מ', '1 m wide, 80 cm high', 3000)]),
- '16': dict(he='מפעל הצינורות', en='The Pipe Factory', sizes=[('רוחב 1.5 מטר, גובה 1 מטר', '1.5 m wide, 1 m high', 4000)]),
+ '16': dict(he='ארמון הצינורות', en='The Palace of Pipes', sizes=[('רוחב 1.5 מטר, גובה 1 מטר', '1.5 m wide, 1 m high', 4000)]),
  '06': dict(he='תפילין ביומכני', en='Biomechanical Tefillin', sizes=[('רוחב 80 ס״מ, גובה 80 ס״מ', '80 cm wide, 80 cm high', 3000)]),
  '17': dict(he='4 עולמות אבי״ע', en='The Four Worlds (ABiYA)', sizes=[('רוחב 1.20 מטר, גובה 80 ס״מ', '1.20 m wide, 80 cm high', 4000)]),
  '02': dict(he='מפעל הצינורות', en='The Pipe Factory', sizes=[('רוחב 2 מטר, גובה 1.20 מטר', '2 m wide, 1.20 m high', 5000)]),
