@@ -6,7 +6,7 @@ SITE = 'https://hameever.avihaydigital.com/'
 IG = 'https://www.instagram.com/avrahamguy.art/'
 ORDER = 'https://ig.me/m/avrahamguy.art'   # where the order buttons lead
 LAYOUT = 'shelf'
-ART = [["12", 1113, 773], ["30", 1330, 780], ["09", 1157, 773], ["20", 842, 511], ["10", 1143, 772], ["28", 1199, 869], ["16", 1160, 773], ["06", 551, 517], ["17", 1169, 773], ["02", 1170, 585], ["18", 1153, 773], ["08", 1060, 773], ["26", 792, 991], ["13", 1118, 773], ["25", 607, 991], ["19", 786, 773], ["15", 772, 773], ["27", 693, 991], ["07", 1058, 774], ["14", 548, 771], ["21", 522, 773], ["11", 1170, 524], ["05", 677, 991], ["03", 392, 438], ["04", 424, 490], ["29", 1199, 634], ["01", 1186, 790]]
+ART = [["12", 1113, 773], ["30", 1330, 780], ["09", 1157, 773], ["20", 842, 511], ["10", 1143, 772], ["28", 1199, 869], ["16", 1160, 773], ["06", 551, 517], ["17", 1169, 773], ["02", 1170, 585], ["18", 1153, 773], ["08", 1060, 773], ["26", 792, 991], ["13", 1118, 773], ["25", 607, 991], ["19", 786, 773], ["15", 772, 773], ["27", 693, 991], ["07", 1058, 774], ["14", 548, 771], ["21", 522, 773], ["11", 1170, 524], ["05", 677, 991], ["03", 392, 438], ["04", 424, 490], ["29", 1199, 634]]
 # Painting details by photo number. sizes: (text, price in shekels or None). A painting without an entry shows only its number.
 # '12': dict(he='שם', en='Name', sizes=[('50×70 ס״מ', '50×70 cm', 1000)]),
 PAINT = {
@@ -33,7 +33,6 @@ PAINT = {
  '21': dict(he='צינורות השפע', en='Pipes of Abundance', sizes=[('רוחב 50 ס״מ, גובה 80 ס״מ', '50 cm wide, 80 cm high', 3000)]),
 }
 MEDIUM = {'he': 'אקריליק על קנבס', 'en': 'Acrylic on canvas'}   # shown under every painting
-NOT_PAINTING = {'01'}   # a collage of photos, not a painting
 BOOKS = [
     dict(id='tzinorot', price=200, img=('book-esther.webp', 815, 1490),
          more=[('book-esther-1.webp', 933, 1400, 'הפתיחה: ויהי בימי אחשורוש, מעל ארמון של צינורות', 'The opening page, above a palace of pipes'),
@@ -298,7 +297,7 @@ def zoom(f, w, h, alt, t, lazy=' loading="lazy"', cap=''):
     return f'<button type="button" class="z"{cap and f' data-cap="{html.escape(cap)}"'} aria-label="{t["zoom"]}: {alt}"><img src="img/{f}?v=2" width="{w}" height="{h}"{lazy} alt="{alt}"></button>'
 def painting(n, i, w, h, l, t, m):
     d = PAINT.get(n); alt = f'{m["work"]} {i}'
-    med = '' if n in NOT_PAINTING else f'<span>{MEDIUM[l]}</span>'
+    med = f'<span>{MEDIUM[l]}</span>'
     if not d: return zoom(f'art{n}.webp', w, h, alt, t, cap=med)
     rows = ''.join(f'<span>{he if l == "he" else en}' + (f': ₪{p:,}' if p else '') + '</span>' for he, en, p in d.get('sizes', []))
     return zoom(f'art{n}.webp', w, h, html.escape(d[l]) + (', אברהם גיא' if l == 'he' else ', Avraham Guy'), t, cap=f'<b>{html.escape(d[l])}</b>{med}{rows}')
