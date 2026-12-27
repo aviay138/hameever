@@ -1,0 +1,17 @@
+/* המופע בכניסה / the opening show */
+#show{display:none}
+.opening{overflow:hidden}
+.opening #show{display:block;position:fixed;inset:0;z-index:80;overflow:hidden;cursor:pointer;direction:ltr;-webkit-tap-highlight-color:transparent;contain:strict}
+.opening #home h1{opacity:0}
+#show>*{position:absolute}
+#show .bg{inset:0;background:#02040a}
+#show .bg::after{content:"";position:absolute;top:0;left:50%;width:2px;height:14px;margin-left:-1px;background:#dfeaff;box-shadow:0 0 14px 4px #4d86ff;animation:wait 1s ease-in-out infinite alternate}@keyframes wait{from{opacity:.15}}
+#show canvas{inset:0;width:100%;height:100%}
+#show .fly{left:50%;top:50%;width:var(--w);height:auto;opacity:0;will-change:transform,opacity;box-shadow:0 0 0 1px #0006,0 12px 40px #000a}
+#show .man{left:0;top:0;transform-origin:0 0;max-width:none;opacity:0;will-change:transform,opacity}
+#show .sun{left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;opacity:0;will-change:transform,opacity;border-radius:50%;background:radial-gradient(closest-side,#fff 0 34%,#f4f1ff 50%,#dfe6ffcc 68%,#cfdcff00)}
+#show .page{inset:0;opacity:0;background:var(--paper) url(img/paper.png?v=2)}
+#show .word{left:0;top:0;white-space:nowrap;line-height:1;opacity:0;color:var(--ink);font-family:Dfus,Ruhl,serif;font-weight:900;transform-origin:0 0;will-change:transform,opacity}
+#show button{bottom:max(18px,env(safe-area-inset-bottom));left:18px;min-height:48px;padding:0 22px;border:0;border-radius:4px;background:#02040a99;color:#fff;font:700 1.0625rem Heebo,Arial,sans-serif;cursor:pointer;z-index:999}
+#replay{display:none}.js #replay{display:inline}
+@media(prefers-reduced-motion:reduce){.js #replay{display:none}}

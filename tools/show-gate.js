@@ -1,0 +1,2 @@
+/* האם להציג את המופע: פעם אחת בכל ביקור, ולא למי שהגיע בקישור לספר מסוים, ביקש פחות תנועה, או למנועי חיפוש / once a visit */
+(h=>{h.classList.add('js');try{if(location.hash||sessionStorage.getItem('hm-show')||matchMedia('(prefers-reduced-motion:reduce)').matches||/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)||JSON.parse(localStorage.getItem('hm-a11y')||'{}').c?.length)return;h.classList.add('opening');setTimeout(()=>{const s=document.getElementById('show');if(!s||!s.childElementCount)h.classList.remove('opening')},6000)}catch{}})(document.documentElement);
