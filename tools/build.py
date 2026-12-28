@@ -312,7 +312,7 @@ def welcome(l, t, m):
     door = lambda to, name, n: f'<a class="door" href="#{to}" data-in><b>{name}</b><span>{n}</span></a>'
     first, last, art = m['sn'].rsplit(' ', 2)
     return f'''<section id="home"><div class="stage"><h1><span class="nm"><span data-w>{first}</span> <span data-w>{last}</span></span> <span class="ar" data-w>{art}</span></h1>
-<p class="words" data-in><b>{m["w1"]}</b>{m["insp"]}</p><img class="figure" src="img/man-cut.webp" width="369" height="800" alt="" data-in></div>
+<p class="words" data-in><b>{m["w1"]}</b>{m["insp"]}</p><img class="figure" src="img/man-color.webp" width="580" height="1580" alt="" data-in></div>
 <div class="doors">{door("shop", m["d1"], m["n1"].format(len(BOOKS), min(b["price"] for b in BOOKS if b["price"])))}{door("art", m["d2"], m["n2"].format(len(ART), low))}</div></section>
 '''
 def one(pat, s):

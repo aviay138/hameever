@@ -10,7 +10,7 @@
 #show .fly{left:50%;top:50%;width:var(--w);height:auto;opacity:0;will-change:transform,opacity;box-shadow:0 0 0 1px #0006,0 12px 40px #000a}
 #show .man{left:0;top:0;transform-origin:0 0;max-width:none;opacity:0;will-change:transform,opacity}
 #show .sun{left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;opacity:0;will-change:transform,opacity;border-radius:50%;background:radial-gradient(closest-side,#fff 0 34%,#f4f1ff 50%,#dfe6ffcc 68%,#cfdcff00)}
-#show .page{inset:0;opacity:0;background:#D2D2D1}
+#show .page{inset:0;opacity:0;background:#F6F9FC}
 #show .word{left:0;top:0;white-space:nowrap;line-height:1;opacity:0;color:var(--ink);font-family:Heebo,Arial,sans-serif;font-weight:900;letter-spacing:-.05em;will-change:transform,opacity}
 #show .word.ar{font-family:Ruhl,serif;font-weight:500;letter-spacing:.14em}
 #show button{bottom:max(18px,env(safe-area-inset-bottom));left:18px;min-height:48px;padding:0 22px;border:0;background:#02040a99;color:#fff;font:700 1.0625rem Heebo,Arial,sans-serif;cursor:pointer;z-index:999}
