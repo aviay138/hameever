@@ -451,11 +451,12 @@ access();
 <script>
 /* ספירת כניסות לחנות: ספירה כללית בלבד, בלי עוגיות פרסום / aggregate page views only, no ad cookies */
 (() => {
+  const p = location.pathname;
   const shop = location.hostname === 'hameever.avihaydigital.com' &&
-    ['/', '/index.html', '/en.html'].includes(location.pathname);
+    ['/', '/index.html', '/en', '/en.html'].includes(p);
   if (!shop || navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
   fetch('https://hameever.goatcounter.com/count?p=' +
-    (location.pathname === '/en.html' ? '%2Fen' : '%2F'), {
+    (p === '/en' || p === '/en.html' ? '%2Fen' : '%2F'), {
     mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
     cache: 'no-store', keepalive: true
   }).catch(() => {});
