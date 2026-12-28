@@ -31,7 +31,7 @@ nav{display:flex;gap:28px}nav a{text-decoration:none;padding:12px 0;font-weight:
 .stage{position:relative;height:var(--sh);overflow:hidden;max-width:1500px;margin-inline:auto}
 #home h1{position:absolute;margin:0;top:calc(var(--sh)*.04);inset-inline-start:var(--pad);display:flex;flex-direction:column-reverse;writing-mode:vertical-rl;transform:rotate(180deg);font:900 calc(var(--sh)*var(--fit))/.74 var(--F);letter-spacing:-.05em;white-space:nowrap}
 #home{--fit:.207}html[lang=en] #home{--fit:.158}
-#home h1 span{inline-size:fit-content}#home h1 .nm{display:block}[dir=ltr] #home h1{flex-direction:column}[dir=ltr] #home h1 .ar{align-self:flex-end;margin:0 0 0 30px}
+#home h1 span{inline-size:fit-content}#home h1 .nm{display:block}[dir=ltr] #home h1{flex-direction:column}[dir=ltr] #home h1 .ar{align-self:flex-end;margin:0 30px 0 0}
 #home h1 .ar{display:block;font:500 clamp(1.625rem,5.2vh,3rem)/1 Ruhl,serif;letter-spacing:.14em;margin-left:14px;padding-left:0}
 #home .rule{position:absolute;width:2px;background:var(--ink)}
 .figure{position:absolute;bottom:0;height:calc(var(--sh)*.8);width:auto;max-width:none;pointer-events:none}
