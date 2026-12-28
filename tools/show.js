@@ -55,12 +55,13 @@ function size(){W=S.clientWidth;h=S.clientHeight;S.style.setProperty('--w',Math.
   if(man){const a=man.naturalWidth/man.naturalHeight,mw=Math.max(W,h*a)*1.02;man.style.width=mw+'px';man.k=[mw,mw/a]}
   fly.forEach(f=>{const a=f.e.naturalWidth/f.e.naturalHeight,b=Math.min(W*.6,h*.62);f.w=a>1?b*1.15:b*.82;f.h=f.w/a;f.e.style.width=f.w+'px'});
   lay()}
-/* the site's name: its words start huge, one under the other, and land exactly on the page's own title */
-function lay(){const el=D.querySelector('#home h1');if(!el)return;const n=el.firstChild,list=[...n.data.matchAll(/\S+/g)],fs=parseFloat(getComputedStyle(el).fontSize);
-  if(!words.length)words=list.map(m=>{const e=D.createElement('span');e.className='word';e.textContent=m[0];S.insertBefore(e,S.querySelector('button'));return{e}});
-  const box=list.map(m=>{const r=D.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);return r.getBoundingClientRect()}),wide=Math.max(...box.map(b=>b.width));
-  const k=Math.min(W*.86/wide,h*.62/(list.length*fs*1.02)),big=fs*k,lh=big*1.02,top=(h-lh*list.length)/2;
-  words.forEach((w,i)=>{const b=box[i];w.e.style.fontSize=big+'px';const r=w.e.offsetWidth/(b.width||1)||k;w.k=1/r;w.w=w.e.offsetWidth;w.hh=w.e.offsetHeight;w.a=[(W-w.w)/2,top+i*lh];w.b=[b.left,b.top+(b.height-w.hh/r)/2]})}
+/* the site's name: its words start huge, one under the other, then turn upright and land exactly on the page's own title.
+   a: middle of the word in the show, b: its middle on the page, r: how far it turns, k: how much it shrinks */
+function lay(){const el=[...D.querySelectorAll('#home h1 [data-w]')];if(!el.length)return;
+  if(!words.length)words=el.map(s=>{const e=D.createElement('span');e.className='word'+(s.classList.contains('ar')?' ar':'');e.textContent=s.textContent;S.insertBefore(e,S.querySelector('button'));return{e}});
+  words.forEach(w=>w.e.style.fontSize='100px');const main=Math.max(...words.filter(w=>!w.e.classList.contains('ar')).map(w=>w.e.offsetWidth)),big=Math.min(W*.86/main,h*.27/90)*100;
+  const fs=words.map(w=>w.e.classList.contains('ar')?big*.5:big),lh=fs.map(f=>f*.84),sum=lh.reduce((a,b)=>a+b);let y=(h-sum)/2;
+  words.forEach((w,i)=>{const b=el[i].getBoundingClientRect();w.e.style.fontSize=fs[i]+'px';w.w=w.e.offsetWidth;w.hh=w.e.offsetHeight;w.k=parseFloat(getComputedStyle(el[i]).fontSize)/fs[i];w.a=[W/2,y+lh[i]/2];y+=lh[i];w.b=[b.left+b.width/2,b.top+b.height/2]})}
 function draw(t){
   const open=ss(0,1,(t-T.sea)/T.open),dive=cl((t-T.fly)/3),home=ss(T.home,T.end-.1,t);
   if(gl&&t<T.flash+.9){gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.t,t);gl.uniform1f(U.open,open);gl.uniform1f(U.zoom,(1.12-.12*open)*Math.exp(Math.pow(dive,1.5)*2.6));gl.uniform1f(U.kav,Math.pow(cl(t/.85),1.7));gl.uniform1f(U.lit,ss(.7,1.35,t));gl.uniform1f(U.deep,ss(.12,.62,dive));gl.drawArrays(gl.TRIANGLES,0,3)}
@@ -75,11 +76,11 @@ function draw(t){
     const g=Math.max(0,t-T.man),fl=ss(T.flash,T.flash+.85,t),r=mw*.0021*s+fl*fl*Math.hypot(W,h)/28;sun.style.opacity=ss(.1,.6,g)*(.55+.45*fl);sun.style.zIndex=61;sun.style.transform=`translate3d(${cx}px,${cy}px,0) scale(${r*(1+.05*Math.sin(t*9))})`}
   page.style.opacity=ss(T.flash+.4,T.flash+.85,t)*(1-home);page.style.zIndex=62;S.querySelector('button').style.opacity=1-home;
   if(home>0){S.querySelector('.bg').style.opacity=0;cv.style.opacity=0;if(man)man.style.opacity=0;sun.style.opacity=0}
-  words.forEach((w,i)=>{const u=cl((t-T.word-i*T.step)/.42),v=ss(0,1,(t-T.home-i*.05)/.7),k=(1+(w.k-1)*v)*(1+1.9*Math.pow(1-u,3)),x=w.a[0]+(w.b[0]-w.a[0])*v,y=w.a[1]+(w.b[1]-w.a[1])*v,z=v?0:1;
-    w.e.style.zIndex=70;w.e.style.opacity=ss(0,.6,u);w.e.style.transform=`translate3d(${x-z*w.w*(k-1)/2}px,${y-z*w.hh*(k-1)/2}px,0) scale(${k})`});
-  const d=D.querySelectorAll('#home .door,#home .who'),q=t-T.home;d.forEach((e,i)=>{const u=out((q-.12*i)/.7);e.style.transform=u<1?`translateY(${(1-u)*70}px)`:'';e.style.opacity=u<1?u:''});
+  words.forEach((w,i)=>{const u=cl((t-T.word-i*T.step)/.42),v=ss(0,1,(t-T.home-i*.05)/.7),k=(1+(w.k-1)*v)*(1+1.9*Math.pow(1-u,3)),x=w.a[0]+(w.b[0]-w.a[0])*v,y=w.a[1]+(w.b[1]-w.a[1])*v;
+    w.e.style.zIndex=70;w.e.style.opacity=ss(0,.6,u);w.e.style.transform=`translate3d(${x-w.w/2}px,${y-w.hh/2}px,0) rotate(${-90*v}deg) scale(${k})`});
+  const d=D.querySelectorAll('#home [data-in]'),q=t-T.home;d.forEach((e,i)=>{const u=out((q-.12*i)/.7);e.style.transform=u<1?`translateY(${(1-u)*70}px)`:'';e.style.opacity=u<1?u:''});
 }
-function clear(){D.querySelectorAll('#home .door,#home .who').forEach(e=>{e.style.transform=e.style.opacity=''})}
+function clear(){D.querySelectorAll('#home [data-in]').forEach(e=>{e.style.transform=e.style.opacity=''})}
 function stop(){if(over)return;over=1;run++;cancelAnimationFrame(raf);clear();try{sessionStorage.setItem('hm-show',1)}catch{}
   const a=S.animate&&started&&S.dataset.t<T.end?S.animate([{opacity:1},{opacity:0}],{duration:260,fill:'both'}):null,z=()=>{H.classList.remove('opening');S.innerHTML='';if(gl){const x=gl.getExtension('WEBGL_lose_context');x&&x.loseContext()}gl=null;fly=[];words=[];man=null;removeEventListener('resize',size);if(a)a.cancel()};
   a?a.onfinish=z:z()}
@@ -93,7 +94,7 @@ window.opening=async function(manual){
   const img=await sea;if(me!==run||over)return;if(!img)return stop();
   let ok=false;try{ok=shader(img)}catch{}if(!ok)gl=null;
   /* waits a little for the rest, then goes on with what has arrived */
-  const rest=Promise.all([m,D.fonts?D.fonts.load('900 80px Dfus','אבגA').catch(()=>0):0,...pics]);await Promise.race([rest,new Promise(r=>setTimeout(r,2500))]);
+  const rest=Promise.all([m,D.fonts?Promise.all(['900 80px Heebo','500 80px Ruhl'].map(f=>D.fonts.load(f,'אבגA'))).catch(()=>0):0,...pics]);await Promise.race([rest,new Promise(r=>setTimeout(r,2500))]);
   if(D.readyState==='loading')await new Promise(r=>D.addEventListener('DOMContentLoaded',r,{once:true}));if(me!==run||over)return;
   const got=await Promise.all([m,...pics].map(p=>Promise.race([p,Promise.resolve(null)].map((x,i)=>i?new Promise(r=>setTimeout(r,0,null)):x))));if(me!==run||over)return;
   if(!got[0])return stop();man=got[0];man.className='man';S.insertBefore(man,sun);
